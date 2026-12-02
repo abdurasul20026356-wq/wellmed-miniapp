@@ -62,6 +62,161 @@
     .sidebar .brand{display:none}
     .nav-item{display:inline-flex}
   }
+  /* ================= THEME (dark default + light) ================= */
+  :root{ --mint:#2dd4bf; --cyan:#06b6d4; --mint-soft:rgba(45,212,191,.14); --mint-line:rgba(45,212,191,.35);
+    --glass:rgba(22,29,46,.72); --glass2:rgba(28,36,57,.85); --shadow:0 10px 30px rgba(0,0,0,.35); --warn:#fbbf24; --okc:#4ade80; --badc:#f87171; }
+  html[data-theme="light"]{ --bg:#eef4f7; --panel:#ffffff; --panel2:#f3f7fa; --border:#d9e3ea; --text:#0f1f2b; --muted:#5b6b7a;
+    --accent:#0ea5a4; --accent2:#0d8f8e; --glass:rgba(255,255,255,.72); --glass2:rgba(255,255,255,.9); --shadow:0 10px 30px rgba(15,31,43,.08);
+    --mint-soft:rgba(13,148,136,.1); --mint-line:rgba(13,148,136,.35); --warn:#b45309; --okc:#15803d; --badc:#dc2626; }
+  html[data-theme="light"] body{background:radial-gradient(1200px 600px at 100% -10%,rgba(45,212,191,.18),transparent),var(--bg)}
+  html:not([data-theme="light"]) body{background:radial-gradient(1200px 600px at 100% -10%,rgba(45,212,191,.10),transparent),var(--bg)}
+  body,.sidebar,.card,.stat-card,input,textarea,select{transition:background-color .25s,color .25s,border-color .25s}
+  .theme-btn{background:var(--panel2);color:var(--text);border:1px solid var(--border);padding:7px 11px;margin-right:8px}
+  .topbar .right{display:flex;align-items:center}
+  textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font:inherit;font-size:14px;resize:vertical}
+  textarea:focus{outline:2px solid var(--accent)}
+
+  /* ================= BOT CONTROL ================= */
+  .bc-head h2{font-size:24px}
+  .bc-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:6px 0 18px}
+  .bc-stat{padding:14px 16px;border-radius:16px;background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+  .bc-stats.intro .bc-stat{animation:bcUp .35s both}
+  .bc-stats.intro .bc-stat:nth-child(2){animation-delay:.04s}.bc-stats.intro .bc-stat:nth-child(3){animation-delay:.08s}.bc-stats.intro .bc-stat:nth-child(4){animation-delay:.12s}.bc-stats.intro .bc-stat:nth-child(5){animation-delay:.16s}
+  .bc-stat-num{font-size:24px;font-weight:700;letter-spacing:-.01em;word-break:break-word}
+  .bc-stat-lbl{font-size:12px;color:var(--muted);margin-top:2px}
+  .bc-stat-sub{font-size:11px;color:var(--muted);margin-top:6px}
+  .bc-stat.ok .bc-stat-num{color:var(--okc)} .bc-stat.warn .bc-stat-num{color:var(--warn)} .bc-stat.bad .bc-stat-num{color:var(--badc)} .bc-stat.muted .bc-stat-num{color:var(--muted)}
+  .bc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;padding:4px;border-radius:12px;background:var(--panel2);border:1px solid var(--border);width:max-content;max-width:100%}
+  .bc-tab{background:none;color:var(--muted);padding:8px 14px;border-radius:9px;font-weight:600;font-size:13px;transition:.15s}
+  .bc-tab:hover{color:var(--text)}
+  .bc-tab.on{background:linear-gradient(135deg,var(--mint),var(--cyan));color:#042521;box-shadow:0 4px 14px rgba(45,212,191,.3)}
+  .bc-fade{animation:bcUp .3s both}
+  @keyframes bcUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .bc-toolbar{position:sticky;top:0;z-index:5;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px;margin-bottom:12px;border-radius:14px;
+    background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--mint-line);box-shadow:var(--shadow)}
+  .bc-search{flex:1 1 240px;width:auto}
+  .bc-seg{display:flex;background:var(--panel2);border:1px solid var(--border);border-radius:9px;padding:3px}
+  .bc-seg-btn{background:none;color:var(--muted);padding:6px 11px;font-weight:500;font-size:12.5px;border-radius:6px}
+  .bc-seg-btn.on{background:var(--mint-soft);color:var(--mint)}
+  html[data-theme="light"] .bc-seg-btn.on{color:#0f766e}
+  .bc-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .bc-btn{padding:9px 14px;border-radius:10px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:transform .12s,opacity .12s,box-shadow .15s,border-color .15s}
+  .bc-btn:active{transform:scale(.97)} .bc-btn:disabled{opacity:.45;cursor:not-allowed}
+  .bc-btn.primary{background:linear-gradient(135deg,#14b8a6,#06b6d4);color:#032521;box-shadow:0 6px 18px rgba(20,184,166,.28)}
+  .bc-btn.primary:hover:not(:disabled){box-shadow:0 8px 24px rgba(20,184,166,.4)}
+  .bc-btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+  .bc-btn.ghost:hover:not(:disabled){border-color:var(--mint-line)}
+  .bc-btn.sm{padding:6px 10px;font-size:12px}
+  .bc-icon{background:var(--panel2);color:var(--text);border:1px solid var(--border);width:34px;height:34px;border-radius:9px;display:inline-grid;place-items:center;font-size:14px;flex-shrink:0;transition:.15s}
+  .bc-icon:hover:not(:disabled){border-color:var(--mint-line);transform:translateY(-1px)}
+  .bc-icon:disabled{opacity:.3;cursor:default}
+  .bc-icon.sm{width:24px;height:18px;font-size:9px;border-radius:5px}
+  .bc-icon.danger:hover:not(:disabled){border-color:rgba(239,68,68,.6);background:rgba(239,68,68,.1)}
+  .bc-banner{padding:12px 14px;border-radius:12px;background:var(--mint-soft);border:1px solid var(--mint-line);font-size:13px;margin-bottom:12px;line-height:1.5}
+  .bc-list{display:grid;gap:8px}
+  .bc-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--glass2);border:1px solid var(--border);transition:border-color .15s,opacity .2s,transform .15s,box-shadow .15s}
+  .bc-row:hover{border-color:var(--mint-line);box-shadow:var(--shadow)}
+  .bc-row.off{opacity:.55}
+  .bc-row.dragging{opacity:.35}
+  .bc-row.drop{border-color:var(--mint);box-shadow:0 0 0 3px var(--mint-soft)}
+  .bc-handle{cursor:grab;color:var(--muted);font-size:18px;padding:0 2px;user-select:none}
+  .bc-handle.dis{opacity:.25;cursor:default}
+  .bc-ord{display:grid;gap:2px}
+  .bc-main{flex:1;min-width:0}
+  .bc-cmd{font-family:ui-monospace,Consolas,monospace;font-weight:700;color:var(--mint);display:flex;gap:8px;align-items:center}
+  html[data-theme="light"] .bc-cmd{color:#0f766e}
+  .bc-badge{font-family:inherit;font-size:10px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--panel2);border:1px solid var(--border);color:var(--muted)}
+  .bc-name{font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bc-desc{color:var(--muted)}
+  .bc-thumbs{display:flex;gap:5px;align-items:center}
+  .bc-thumb{width:34px;height:34px;border-radius:8px;overflow:hidden;padding:0;border:1px solid var(--border);background:var(--panel2);display:grid;place-items:center;font-size:9px;font-weight:800;color:var(--badc);transition:transform .15s}
+  .bc-thumb:hover{transform:scale(1.08)}
+  .bc-thumb img{width:100%;height:100%;object-fit:cover}
+  .bc-thumb.pdf{background:linear-gradient(160deg,rgba(239,68,68,.12),rgba(239,68,68,.04))}
+  .bc-thumb.lg{width:46px;height:46px;font-size:11px}
+  .bc-more{font-size:11px;color:var(--muted)} .bc-nofile{font-size:11.5px;color:var(--warn)}
+  .bc-switch{position:relative;display:inline-block;width:40px;height:22px;flex-shrink:0;margin:0;cursor:pointer}
+  .bc-switch input{opacity:0;width:0;height:0;position:absolute}
+  .bc-slider{position:absolute;inset:0;background:var(--border);border-radius:22px;transition:.2s}
+  .bc-slider:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+  .bc-switch input:checked+.bc-slider{background:linear-gradient(135deg,#14b8a6,#06b6d4)}
+  .bc-switch input:checked+.bc-slider:before{transform:translateX(18px)}
+  .bc-switch input:focus-visible+.bc-slider{outline:2px solid var(--accent);outline-offset:2px}
+  .bc-inline{display:flex !important;align-items:center;gap:8px;color:var(--text) !important;font-size:13px !important;margin:6px 0 !important;cursor:pointer}
+  .bc-empty{color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--border);border-radius:14px}
+  .bc-empty.sm{padding:14px;font-size:12.5px}
+  .bc-loading{display:flex;gap:10px;align-items:center;justify-content:center;color:var(--muted);padding:40px}
+  .bc-spin{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);border-top-color:var(--mint);animation:bcSpin .8s linear infinite}
+  @keyframes bcSpin{to{transform:rotate(360deg)}}
+  .bc-hint{font-size:12px;color:var(--muted);line-height:1.55;margin:12px 2px 0}
+  .bc-lbl{font-size:11.5px;color:var(--muted);margin:0 0 5px;font-weight:500}
+  .bc-in{padding:9px 11px;font-size:13.5px}
+  .bc-in.mono{font-family:ui-monospace,Consolas,monospace;font-weight:600}
+  .bc-form{display:grid;gap:12px}
+  .bc-grid2,.bc-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .bc-cmdbox{display:flex;align-items:center;gap:4px} .bc-cmdbox span{color:var(--mint);font-weight:800;font-size:18px}
+  .bc-drop{display:grid;gap:4px;place-items:center;text-align:center;padding:22px;border-radius:14px;border:2px dashed var(--mint-line);background:var(--mint-soft);cursor:pointer;transition:.15s;font-size:13px}
+  .bc-drop span{font-size:11.5px;color:var(--muted)}
+  .bc-drop:hover,.bc-drop.over{border-color:var(--mint);transform:scale(1.01);box-shadow:0 0 0 4px var(--mint-soft)}
+  .bc-drop-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#14b8a6,#06b6d4);color:#032521;font-weight:900;font-size:18px}
+  .bc-progress-list:empty{display:none}
+  .bc-progress-list{display:grid;gap:6px}
+  .bc-prog{display:grid;grid-template-columns:minmax(0,1fr) 120px 34px;gap:8px;align-items:center;font-size:12px}
+  .bc-prog span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bc-prog em{font-style:normal;color:var(--muted);text-align:right}
+  .bc-bar{height:6px;border-radius:6px;background:var(--border);overflow:hidden}
+  .bc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#14b8a6,#06b6d4);transition:width .15s}
+  .bc-prog.done em{color:var(--okc)} .bc-prog.fail em{color:var(--badc)}
+  .bc-files{display:grid;gap:8px}
+  .bc-file-row{display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;background:var(--panel2);border:1px solid var(--border)}
+  .bc-file-meta{flex:1;min-width:0;display:grid}
+  .bc-file-meta b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bc-file-meta span{font-size:11.5px;color:var(--muted)}
+  .bc-modal-back{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(5,10,18,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .2s}
+  .bc-modal-back.show{opacity:1}
+  .bc-modal{width:min(720px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;border-radius:18px;background:var(--panel);border:1px solid var(--mint-line);box-shadow:0 30px 80px rgba(0,0,0,.45);transform:translateY(14px) scale(.98);transition:transform .2s}
+  .bc-modal-back.show .bc-modal{transform:none}
+  .bc-modal-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border)}
+  .bc-modal-head b{font-size:16px}
+  .bc-modal-body{padding:16px 18px;overflow:auto}
+  .bc-modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--border)}
+  .bc-prev-img{display:block;max-width:100%;max-height:70vh;margin:auto;border-radius:10px}
+  .bc-prev-pdf{width:100%;height:70vh;border:0;border-radius:10px;background:#fff}
+  .bc-settings{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+  .bc-card{padding:16px;border-radius:16px;background:var(--glass2);border:1px solid var(--border);display:grid;gap:10px}
+  .bc-card h3{margin:0;font-size:14px}
+  .bc-side{position:sticky;top:12px}
+  .bc-tg{padding:14px;border-radius:18px;background:linear-gradient(160deg,#17212b,#0e1621);display:grid;gap:8px;box-shadow:var(--shadow)}
+  .bc-tg-head{font-size:11px;color:#8b9db0;text-align:center}
+  .bc-bubble{white-space:pre-wrap;font-size:13px;line-height:1.45;color:#e9eef3;background:#182533;padding:9px 12px;border-radius:12px 12px 12px 4px;max-width:92%}
+  .bc-tg-btn{font-size:13px;text-align:center;color:#6ab3f3;background:#1f2f40;border-radius:8px;padding:8px;max-width:92%}
+  .bc-timeline{display:grid;gap:10px}
+  .bc-tl{display:flex;gap:12px;padding:12px;border-radius:14px;background:var(--glass2);border:1px solid var(--border);animation:bcUp .25s both}
+  .bc-tl-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--mint-soft);flex-shrink:0}
+  .bc-tl-body{flex:1;min-width:0;display:grid;gap:8px}
+  .bc-tl-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
+  .bc-tl-top span,.bc-tl-sub{color:var(--muted);font-size:12px}
+  .bc-chips{display:flex;gap:6px;flex-wrap:wrap}
+  .bc-chip{font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--border);background:var(--panel2)}
+  .bc-chip.ok{color:var(--okc);border-color:rgba(34,197,94,.4)} .bc-chip.bad{color:var(--badc);border-color:rgba(239,68,68,.4)}
+  .bc-chip.info{color:var(--mint);border-color:var(--mint-line)} .bc-chip.muted{color:var(--muted)}
+  .bc-table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .bc-table th,.bc-table td{text-align:left;padding:8px;border-bottom:1px solid var(--border)}
+  .bc-table th{color:var(--muted);font-weight:500} .bc-table .muted{color:var(--muted)}
+  .bc-toast{position:fixed;right:20px;bottom:20px;max-width:440px;padding:12px 16px;border-radius:12px;font-size:13.5px;z-index:80;line-height:1.45;
+    background:var(--panel);color:var(--text);border:1px solid var(--border);box-shadow:var(--shadow);transform:translateY(20px);opacity:0;pointer-events:none;transition:.25s}
+  .bc-toast.show{transform:none;opacity:1}
+  .bc-toast.ok{border-color:rgba(34,197,94,.55)} .bc-toast.err{border-color:rgba(239,68,68,.65)} .bc-toast.info{border-color:var(--mint-line)}
+  @media (max-width:980px){ .bc-settings{grid-template-columns:1fr} .bc-side{position:static} }
+  @media (max-width:760px){
+    .bc-toolbar{position:static} .bc-actions .bc-btn{flex:1 1 auto;justify-content:center}
+    .bc-grid2,.bc-pair{grid-template-columns:1fr}
+    .bc-row{flex-wrap:wrap} .bc-main{flex-basis:calc(100% - 110px)} .bc-thumbs{order:5;flex-basis:100%}
+    .bc-toast{left:12px;right:12px}
+    .bc-tabs{width:100%} .bc-tab{flex:1}
+    .bc-stats{grid-template-columns:1fr 1fr;gap:8px} .bc-stat{padding:12px} .bc-stat:last-child{grid-column:1/-1} .bc-stat-num{font-size:20px}
+  }
+  @media (prefers-reduced-motion:reduce){ *{animation:none !important;transition:none !important} }
 </style>
 </head>
 <body>
@@ -100,7 +255,7 @@ const SIDEBAR = [
   {key:"content", icon:"📝", label:"Content"},
   {key:"design", icon:"🎨", label:"Design"},
   {key:"miniapp", icon:"📱", label:"Mini App"},
-  {key:"bot", icon:"🤖", label:"Bot"},
+  {key:"bot", icon:"🤖", label:"Bot Control", live:true, superOnly:true},
   {key:"languages", icon:"🌐", label:"Languages"},
   {key:"reports", icon:"📊", label:"Reports"},
   {key:"admins", icon:"👑", label:"Admins", live:true},
@@ -108,6 +263,12 @@ const SIDEBAR = [
   {key:"audit", icon:"📜", label:"Audit Logs", live:true},
   {key:"settings", icon:"⚙️", label:"Settings"},
 ];
+
+// ---- Theme (dark / light) ----
+function getTheme(){ try { return localStorage.getItem("wmf_theme") || "dark"; } catch { return "dark"; } }
+function setTheme(t){ document.documentElement.setAttribute("data-theme", t); try { localStorage.setItem("wmf_theme", t); } catch {} }
+setTheme(getTheme());
+function ThemeButton(){ return h("button",{class:"theme-btn", title:"Dark / Light", onclick:(e)=>{ const t = getTheme()==="dark" ? "light" : "dark"; setTheme(t); e.currentTarget.textContent = t==="dark" ? "☀️" : "🌙"; }}, getTheme()==="dark" ? "☀️" : "🌙"); }
 
 const S = { token: sessionStorage.getItem("wmf_admin_token") || "", admin: null, route: "dashboard" };
 
@@ -202,20 +363,21 @@ function AppShell(){
   const app = h("div", {class:"app"});
   const sidebar = h("div", {class:"sidebar"},
     h("div",{class:"brand"}, h("b",{}, "💊 Well Med Admin")),
-    SIDEBAR.map(item => h("a", {
+    SIDEBAR.filter(item => !item.superOnly || S.admin.role === "SUPER_ADMIN").map(item => h("a", {
       class: "nav-item" + (item.key===S.route?" active":"") + (item.live?"":" disabled"),
-      onclick: ()=>{ if(item.live){ S.route = item.key; render(); } }
+      onclick: ()=>{ if(item.live){ if (BOT_DIRTY && S.route==="bot" && item.key!=="bot" && !confirm("Saqlanmagan o'zgarishlar yo'qoladi. Davom etilsinmi?")) return; BOT_DIRTY=false; S.route = item.key; render(); } }
     }, item.icon+" "+item.label, item.live?null:h("span",{class:"nav-badge"},"tez orada")))
   );
   const content = h("div", {class:"content", id:"content"}, h("div",{},"Yuklanmoqda..."));
   const main = h("div", {class:"main"},
     h("div", {class:"topbar"},
       h("div",{class:"who"}, "Xush kelibsiz, ", h("b",{}, S.admin.username), " (", S.admin.role, ")"),
-      h("button",{class:"logout-btn", onclick: async ()=>{
+      h("div",{class:"right"}, ThemeButton(), h("button",{class:"logout-btn", onclick: async ()=>{
+        if (BOT_DIRTY && !confirm("Saqlanmagan o'zgarishlar yo'qoladi. Chiqilsinmi?")) return;
         await authCall("logout", {method:"POST"});
-        S.token=""; S.admin=null; sessionStorage.removeItem("wmf_admin_token");
+        S.token=""; S.admin=null; BOT_DIRTY=false; sessionStorage.removeItem("wmf_admin_token");
         render();
-      }}, "Chiqish")
+      }}, "Chiqish"))
     ),
     content
   );
@@ -237,24 +399,460 @@ async function loadRoute(content){
     const cards = [
       ["Jami foydalanuvchilar", t.users], ["Bemorlar", t.patients], ["Shifokorlar", t.doctors],
       ["Dorixonalar (profil)", t.pharmacies], ["Med. vakillar", t.medical_reps],
-      ["Faol mahsulotlar", t.active_products], ["Ro'yxatdagi dorixonalar", t.registered_pharmacies],
-      ["Faol dorixonalar", t.active_pharmacies], ["Jami murojaatlar", t.requests_total],
-      ["Bemor murojaatlari", t.patient_requests], ["Support so'rovlari", t.support_requests],
+      ["Jami mahsulotlar", t.total_products], ["Faol mahsulotlar", t.active_products], ["Kategoriyalar", t.categories],
+      ["Bemor murojaatlari", t.patient_requests_total], ["Yangi murojaatlar", t.pending_patient_requests],
+      ["Support so'rovlari", t.support_requests_total], ["Yangi support", t.pending_support_requests],
+      ["Buyurtmalar", t.orders_total], ["Kutilayotgan buyurtmalar", t.pending_orders],
       ["O'qilmagan bildirishnoma", t.unread_notifications],
     ];
     content.append(
       h("h2",{}, "Dashboard"),
       h("p",{class:"sub"}, "Barcha raqamlar — ma'lumotlar bazasidan jonli hisoblangan (soxta emas)."),
-      h("div",{class:"stat-grid"}, cards.map(([label,num]) => h("div",{class:"stat-card"}, h("div",{class:"num"}, String(num)), h("div",{class:"label"}, label)))),
-      h("div",{class:"note-box"}, "Grafiklar (o'sish, mashhur mahsulotlar/simptomlar) va qolgan 25 ta bo'lim (Users, Products, Orders, Map, Bot Settings va h.k.) hali qurilmagan — bu birinchi, sinaladigan bosqich: faqat login/sessiya/ruxsat tekshiruvi + jonli dashboard. Chap menyudagi \"tez orada\" bo'limlar shu sabab o'chirilgan holatda.")
+      h("div",{class:"stat-grid"}, cards.map(([label,num]) => h("div",{class:"stat-card"}, h("div",{class:"num"}, num == null ? "—" : String(num)), h("div",{class:"label"}, label)))),
+      h("div",{class:"note-box"}, "Grafiklar va qolgan bo'limlar (Users, Products, Orders va h.k.) keyingi bosqichda. Hozir ishlaydi: Dashboard, Bot Control (faqat SUPER ADMIN), Admins, Audit Logs.")
     );
     return;
   }
+  if (S.route === "bot") { await loadBot(content); return; }
   if (S.route === "admins") { await loadAdmins(content); return; }
   if (S.route === "audit") { await loadAudit(content); return; }
 
   content.innerHTML = "";
   content.append(h("div",{class:"soon-box"}, "🛠️ Bu bo'lim hali qurilmagan."));
+}
+
+// =====================================================================
+// BOT CONTROL v3 — SUPER_ADMIN only (enforced again on the server).
+// =====================================================================
+const RAW_PDF = "https://raw.githubusercontent.com/abdurasul20026356-wq/wellmed-miniapp/main/leaflets/";
+const PAGES_PDF = "https://abdurasul20026356-wq.github.io/wellmed-miniapp/leaflets/";
+let BOT_DIRTY = false;
+window.addEventListener("beforeunload", e => { if (BOT_DIRTY) { e.preventDefault(); e.returnValue = ""; } });
+
+async function botCall(path, body){
+  const headers = {"X-Admin-Session": S.token};
+  if (body && !(body instanceof FormData)) headers["Content-Type"] = "application/json";
+  const r = await fetch(API_BASE + "/" + path, { method: body ? "POST" : "GET", headers,
+    body: body instanceof FormData ? body : body ? JSON.stringify(body) : undefined });
+  let d = {}; try { d = await r.json(); } catch {}
+  if (r.status === 401) { S.token=""; S.admin=null; sessionStorage.removeItem("wmf_admin_token"); BOT_DIRTY=false; setTimeout(render, 800); }
+  if (!r.ok) { const e = new Error(d.error || ("HTTP " + r.status)); e.status = r.status; throw e; }
+  return d;
+}
+
+function botUpload(file, onProgress){
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", API_BASE + "/bot-upload");
+    xhr.setRequestHeader("X-Admin-Session", S.token);
+    xhr.upload.onprogress = e => { if (e.lengthComputable) onProgress(e.loaded / e.total); };
+    xhr.onload = () => { let d = {}; try { d = JSON.parse(xhr.responseText); } catch {}
+      xhr.status === 200 ? resolve(d) : reject(new Error(d.error || ("HTTP " + xhr.status))); };
+    xhr.onerror = () => reject(new Error("Tarmoq xatosi"));
+    const fd = new FormData(); fd.append("file", file); xhr.send(fd);
+  });
+}
+
+const fUrl = f => f.url || (f.file ? RAW_PDF + f.file : "");
+const fPreviewUrl = f => f.url || (f.file ? PAGES_PDF + f.file : "");
+const fIsImg = f => f.kind === "photo";
+const fName = f => f.name || f.file || (f.url ? f.url.split("/").pop() : "fayl");
+const fmtSize = n => n ? (n >= 1048576 ? (n/1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n/1024)) + " KB") : "";
+const fmtTime = s => s ? new Date(s).toLocaleString() : "—";
+const clean = r => ({cmd:r.cmd, name:r.name, desc:r.desc, active:r.active, files:r.files.map(f=>({...f}))});
+
+let toastTimer;
+function bcToast(text, kind="info"){
+  let t = document.querySelector(".bc-toast");
+  if (!t) { t = h("div",{class:"bc-toast"}); document.body.append(t); }
+  t.textContent = text; t.className = "bc-toast show " + kind;
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.className="bc-toast", 5000);
+}
+
+function bcModal(title, body, actions){
+  const back = h("div",{class:"bc-modal-back"});
+  const close = () => { back.classList.remove("show"); setTimeout(()=>back.remove(), 200); document.removeEventListener("keydown", esc); };
+  const esc = e => { if (e.key === "Escape") close(); };
+  const box = h("div",{class:"bc-modal"},
+    h("div",{class:"bc-modal-head"}, h("b",{}, title), h("button",{class:"bc-icon", title:"Yopish", onclick:close}, "✕")),
+    h("div",{class:"bc-modal-body"}, body),
+    actions ? h("div",{class:"bc-modal-foot"}, actions(close)) : null);
+  back.append(box);
+  back.addEventListener("mousedown", e => { if (e.target === back) close(); });
+  document.addEventListener("keydown", esc);
+  document.body.append(back); requestAnimationFrame(()=>back.classList.add("show"));
+  return close;
+}
+
+function previewFile(f){
+  const url = fPreviewUrl(f);
+  bcModal(fName(f), fIsImg(f) ? h("img",{class:"bc-prev-img", src:url, alt:fName(f)})
+    : h("iframe",{class:"bc-prev-pdf", src:url, title:fName(f)}),
+    close => [h("a",{class:"bc-btn ghost", href:fUrl(f), target:"_blank", rel:"noopener"}, "↗ Yangi oynada"), h("button",{class:"bc-btn primary", onclick:close}, "Yopish")]);
+}
+
+async function loadBot(content){
+  content.replaceChildren(h("div",{class:"bc-loading"}, h("div",{class:"bc-spin"}), "Yuklanmoqda..."));
+  let st;
+  try { st = await botCall("bot-state"); }
+  catch(e){ content.replaceChildren(h("div",{class:"err"}, e.status===403 ? "Bu bo'lim faqat SUPER ADMIN uchun." : "Xatolik: " + e.message)); return; }
+
+  let rows = st.rows.map(clean);
+  let snapshot = JSON.stringify(rows);
+  let busy = false, tab = "products", q = "", filter = "all";
+
+  const isDirty = () => JSON.stringify(rows) !== snapshot;
+  const stats = () => ({ total: rows.length, active: rows.filter(r=>r.active).length, files: rows.reduce((n,r)=>n+r.files.length,0) });
+
+  const statGrid = h("div",{class:"bc-stats intro"});
+  setTimeout(()=>statGrid.classList.remove("intro"), 700);
+  const tabsBar = h("div",{class:"bc-tabs"});
+  const pane = h("div",{class:"bc-pane"});
+
+  function drawStats(){
+    const s = stats(); BOT_DIRTY = isDirty();
+    const syncTxt = BOT_DIRTY ? ["Saqlanmagan", "warn", "O'zgarishlar hali saqlanmagan"]
+      : st.needs_sync ? ["Sinxron emas", "warn", "Telegram menyusi eski — «Sinxronlash»ni bosing"]
+      : st.sync ? ["Sinxron", "ok", "Oxirgi: " + fmtTime(st.sync.synced_at)]
+      : ["Asl ro'yxat", "muted", "Hali bazaga saqlanmagan (16 ta asl komanda)"];
+    const card = (num, label, cls="", sub="") => h("div",{class:"bc-stat " + cls}, h("div",{class:"bc-stat-num"}, num), h("div",{class:"bc-stat-lbl"}, label), sub ? h("div",{class:"bc-stat-sub"}, sub) : null);
+    statGrid.replaceChildren(
+      card(String(s.total), "Jami komandalar"),
+      card(String(s.active), "Faol", "ok"),
+      card(String(s.total - s.active), "Yashirilgan", s.total - s.active ? "muted" : ""),
+      card(String(s.files), "Biriktirilgan fayllar"),
+      card(syncTxt[0], "Telegram holati", syncTxt[1], syncTxt[2]),
+    );
+  }
+
+  function drawTabs(){
+    const T = [["products","📦 Mahsulotlar"],["settings","⚙️ Bot sozlamalari"],["history","🕘 Tarix"],["status","🩺 Holat"]];
+    tabsBar.replaceChildren(...T.map(([k,l]) => h("button",{class:"bc-tab"+(k===tab?" on":""), onclick:()=>{
+      if (k === tab) return;
+      if (tab === "products" && isDirty() && !confirm("Mahsulotlardagi saqlanmagan o'zgarishlar yo'qoladi. Davom etilsinmi?")) return;
+      if (tab === "products" && isDirty()) { rows = JSON.parse(snapshot); }
+      tab = k; drawTabs(); drawPane(); drawStats();
+    }}, l)));
+  }
+
+  function drawPane(){
+    pane.classList.remove("bc-fade"); void pane.offsetWidth; pane.classList.add("bc-fade");
+    if (tab === "products") return drawProducts();
+    if (tab === "settings") return drawSettings();
+    if (tab === "history") return drawHistory();
+    return drawStatus();
+  }
+
+  // ---------------- PRODUCTS ----------------
+  function drawProducts(){
+    const search = h("input",{class:"bc-search", placeholder:"🔍 Qidirish: komanda, nom yoki tavsif...", value:q});
+    search.oninput = () => { q = search.value.trim().toLowerCase(); drawList(); };
+    const seg = h("div",{class:"bc-seg"}, [["all","Hammasi"],["on","Faol"],["off","Yashirin"]].map(([k,l]) =>
+      h("button",{class:"bc-seg-btn"+(k===filter?" on":""), onclick:()=>{ filter=k; drawProducts(); }}, l)));
+    const btnAdd = h("button",{class:"bc-btn ghost", onclick:()=>editProduct(null)}, "＋ Yangi mahsulot");
+    const btnSave = h("button",{class:"bc-btn primary", onclick:saveAll}, "💾 Saqlash va sinxronlash");
+    const btnSync = h("button",{class:"bc-btn ghost", title:"Telegram menyusini qayta yuborish", onclick:syncNow}, "🔄 Sync Telegram");
+    const btnUndo = h("button",{class:"bc-btn ghost", onclick:()=>{ rows = JSON.parse(snapshot); drawAll(); }}, "↶ Bekor qilish");
+    const dirty = isDirty();
+    btnSave.disabled = busy || !dirty; btnUndo.disabled = !dirty; btnSync.disabled = busy || dirty;
+    const list = h("div",{class:"bc-list"});
+    const banner = st.source === "original" && !st.updated_at && !dirty
+      ? h("div",{class:"bc-banner"}, "ℹ️ Hozir bot koddagi 16 ta asl komanda bilan ishlayapti. Birinchi «Saqlash»da ular bazaga xavfsiz ko'chiriladi — komandalar, PDF'lar va aliaslar o'zgarmaydi.") : null;
+    pane.replaceChildren(
+      h("div",{class:"bc-toolbar"}, search, seg, h("div",{class:"bc-actions"}, btnAdd, btnUndo, btnSync, btnSave)),
+      ...(banner ? [banner] : []), list,
+      h("p",{class:"bc-hint"}, "⠿ tutqichdan sudrab yoki ▲▼ bilan tartibni o'zgartiring — Telegram menyusi shu tartibda chiqadi. Yashirilgan mahsulot menyudan yo'qoladi va eski komanda orqali ham fayl yuborilmaydi.")
+    );
+
+    function drawList(){
+      const canDrag = !q && filter === "all";
+      const shown = rows.filter(p => (filter==="all" || (filter==="on")===p.active) &&
+        (!q || p.cmd.includes(q) || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
+      if (!shown.length) { list.replaceChildren(h("div",{class:"bc-empty"}, rows.length ? "Hech narsa topilmadi" : "Hali mahsulot yo'q — «＋ Yangi mahsulot»")); return; }
+      list.replaceChildren(...shown.map(p => {
+        const i = rows.indexOf(p);
+        const sw = h("label",{class:"bc-switch", title: p.active ? "Faol" : "Yashirin"});
+        const chk = h("input",{type:"checkbox"}); chk.checked = p.active;
+        chk.onchange = () => { p.active = chk.checked; drawAll(); };
+        sw.append(chk, h("span",{class:"bc-slider"}));
+        const thumbs = h("div",{class:"bc-thumbs"}, p.files.slice(0,4).map(f => h("button",{class:"bc-thumb"+(fIsImg(f)?"":" pdf"), title:fName(f), onclick:()=>previewFile(f)},
+          fIsImg(f) ? h("img",{src:fUrl(f), alt:"", loading:"lazy"}) : "PDF")),
+          p.files.length > 4 ? h("span",{class:"bc-more"}, "+" + (p.files.length-4)) : null,
+          !p.files.length ? h("span",{class:"bc-nofile"}, "⚠️ fayl yo'q") : null);
+        const row = h("div",{class:"bc-row"+(p.active?"":" off"), "data-i":String(i)},
+          h("span",{class:"bc-handle"+(canDrag?"":" dis"), title:"Sudrab tartiblash"}, "⠿"),
+          h("div",{class:"bc-ord"},
+            h("button",{class:"bc-icon sm", title:"Yuqoriga", onclick:()=>move(i,-1), ...(i===0||!canDrag?{disabled:""}:{})}, "▲"),
+            h("button",{class:"bc-icon sm", title:"Pastga", onclick:()=>move(i,1), ...(i===rows.length-1||!canDrag?{disabled:""}:{})}, "▼")),
+          h("div",{class:"bc-main"},
+            h("div",{class:"bc-cmd"}, "/" + p.cmd, p.active ? null : h("span",{class:"bc-badge"}, "yashirin")),
+            h("div",{class:"bc-name"}, p.name, p.desc !== p.name ? h("span",{class:"bc-desc"}, " · " + p.desc) : null)),
+          thumbs,
+          sw,
+          h("button",{class:"bc-icon", title:"Tahrirlash", onclick:()=>editProduct(p)}, "✏️"),
+          h("button",{class:"bc-icon danger", title:"O'chirish", onclick:()=>{
+            if (!confirm(`/${p.cmd} — ${p.name} o'chirilsinmi?\nSaqlagandan keyin komanda menyudan va botdan olib tashlanadi. Fayllar arxivda qoladi, Tarix bo'limidan tiklash mumkin.\n\nVaqtincha yashirish uchun o'chirish o'rniga «Faol» tugmasidan foydalaning.`)) return;
+            rows.splice(rows.indexOf(p),1); drawAll(); }}, "🗑"),
+        );
+        if (canDrag) {
+          const handle = row.querySelector(".bc-handle");
+          handle.addEventListener("mousedown", () => row.setAttribute("draggable","true"));
+          handle.addEventListener("touchstart", () => row.setAttribute("draggable","true"), {passive:true});
+          row.addEventListener("dragstart", e => { e.dataTransfer.setData("text/plain", String(i)); e.dataTransfer.effectAllowed = "move"; row.classList.add("dragging"); });
+          row.addEventListener("dragend", () => { row.removeAttribute("draggable"); row.classList.remove("dragging"); list.querySelectorAll(".drop").forEach(x=>x.classList.remove("drop")); });
+          row.addEventListener("dragover", e => { e.preventDefault(); row.classList.add("drop"); });
+          row.addEventListener("dragleave", () => row.classList.remove("drop"));
+          row.addEventListener("drop", e => { e.preventDefault(); const from = Number(e.dataTransfer.getData("text/plain")); if (Number.isInteger(from) && from !== i) { const [it] = rows.splice(from,1); rows.splice(i,0,it); drawAll(); } });
+        }
+        return row;
+      }));
+    }
+    function move(i, d){ const j = i + d; if (j < 0 || j >= rows.length) return; [rows[i], rows[j]] = [rows[j], rows[i]]; drawAll(); }
+    drawList();
+    if (q) { search.focus(); search.setSelectionRange(search.value.length, search.value.length); }
+  }
+
+  function drawAll(){ drawStats(); if (tab === "products") drawProducts(); }
+
+  function editProduct(orig){
+    const isNew = !orig;
+    const p = isNew ? {cmd:"", name:"", desc:"", active:true, files:[]} : clean(orig);
+    let descAuto = isNew || p.desc === p.name;
+    let uploading = 0;
+    const err = h("div",{class:"err"});
+    const cmd = h("input",{class:"bc-in mono", value:p.cmd, placeholder:"zebsond", maxlength:"32", spellcheck:"false", autocomplete:"off"});
+    cmd.oninput = () => { cmd.value = cmd.value.toLowerCase().replace(/[^a-z0-9_]/g,""); };
+    const name = h("input",{class:"bc-in", value:p.name, placeholder:"ZEBSON-D", maxlength:"100"});
+    const desc = h("input",{class:"bc-in", value:p.desc, placeholder:"Menyuda ko'rinadigan tavsif", maxlength:"256"});
+    name.oninput = () => {
+      if (descAuto) desc.value = name.value;
+      if (isNew && !cmd.dataset.touched) cmd.value = name.value.toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,32);
+    };
+    cmd.addEventListener("input", () => { cmd.dataset.touched = "1"; });
+    desc.oninput = () => { descAuto = desc.value === name.value; };
+    const act = h("input",{type:"checkbox"}); act.checked = p.active;
+
+    const fileList = h("div",{class:"bc-files"});
+    function drawFiles(){
+      fileList.replaceChildren(...(p.files.length ? p.files.map((f,i) => h("div",{class:"bc-file-row"},
+        h("button",{class:"bc-thumb lg"+(fIsImg(f)?"":" pdf"), title:"Ko'rish", onclick:()=>previewFile(f)}, fIsImg(f) ? h("img",{src:fUrl(f), alt:""}) : "PDF"),
+        h("div",{class:"bc-file-meta"}, h("b",{}, fName(f)), h("span",{}, (fIsImg(f) ? "Rasm" : "PDF hujjat") + (f.size ? " · " + fmtSize(f.size) : "") + (f.file ? " · GitHub" : ""))),
+        h("button",{class:"bc-icon sm", title:"Yuqoriga", onclick:()=>{ if(i){ [p.files[i-1],p.files[i]]=[p.files[i],p.files[i-1]]; drawFiles(); } }, ...(i?{}:{disabled:""})}, "▲"),
+        h("button",{class:"bc-icon sm", title:"Pastga", onclick:()=>{ if(i<p.files.length-1){ [p.files[i+1],p.files[i]]=[p.files[i],p.files[i+1]]; drawFiles(); } }, ...(i<p.files.length-1?{}:{disabled:""})}, "▼"),
+        h("button",{class:"bc-icon", title:"Almashtirish", onclick:()=>pickFiles(i)}, "♻️"),
+        h("button",{class:"bc-icon danger", title:"O'chirish", onclick:()=>{ p.files.splice(i,1); drawFiles(); }}, "🗑"),
+      )) : [h("div",{class:"bc-empty sm"}, "Hali fayl biriktirilmagan")]));
+    }
+    const picker = h("input",{type:"file", accept:".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png", multiple:"", style:"display:none"});
+    let replaceIdx = -1;
+    function pickFiles(idx){ replaceIdx = idx; picker.multiple = idx < 0; picker.value = ""; picker.click(); }
+    picker.onchange = () => handleFiles([...picker.files], replaceIdx);
+    const progress = h("div",{class:"bc-progress-list"});
+    async function handleFiles(files, idx = -1){
+      for (const file of files) {
+        const ext = (file.name.split(".").pop() || "").toLowerCase();
+        const okType = ["pdf","jpg","jpeg","png"].includes(ext) || ["application/pdf","image/jpeg","image/png"].includes(file.type);
+        if (!okType) { bcToast(`${file.name}: faqat PDF, JPG, JPEG, PNG`, "err"); continue; }
+        const isPdf = ext === "pdf" || file.type === "application/pdf";
+        if (file.size > (isPdf ? 20 : 10) * 1048576) { bcToast(`${file.name}: ${isPdf ? "PDF 20" : "rasm 10"} MB dan katta`, "err"); continue; }
+        if (idx < 0 && p.files.length >= 10) { bcToast("Bitta komandaga ko'pi bilan 10 ta fayl", "err"); break; }
+        const bar = h("div",{class:"bc-bar"}, h("i",{}));
+        const item = h("div",{class:"bc-prog"}, h("span",{}, file.name), bar, h("em",{}, "0%"));
+        progress.append(item); uploading++;
+        try {
+          const r = await botUpload(file, x => { bar.firstChild.style.width = Math.round(x*100) + "%"; item.lastChild.textContent = Math.round(x*100) + "%"; });
+          const nf = {kind:r.kind, url:r.url, name:r.name, size:r.size};
+          if (idx >= 0) { p.files[idx] = nf; idx = -1; } else p.files.push(nf);
+          item.classList.add("done"); item.lastChild.textContent = "✓"; setTimeout(()=>item.remove(), 1200);
+          err.textContent = ""; drawFiles();
+        } catch(e){ item.classList.add("fail"); item.lastChild.textContent = "✕"; bcToast(`${file.name}: ${e.message}`, "err"); setTimeout(()=>item.remove(), 4000); }
+        finally { uploading--; }
+      }
+    }
+    const drop = h("div",{class:"bc-drop", tabindex:"0", onclick:()=>pickFiles(-1)},
+      h("div",{class:"bc-drop-ico"}, "⬆"), h("b",{}, "Fayllarni shu yerga tashlang yoki bosing"), h("span",{}, "PDF (20 MB gacha), JPG/JPEG/PNG (10 MB gacha) · bir nechta fayl mumkin"));
+    drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickFiles(-1); } });
+    ["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+    ["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+    drop.addEventListener("drop", e => handleFiles([...e.dataTransfer.files]));
+    drawFiles();
+
+    const body = h("div",{class:"bc-form"},
+      h("div",{class:"bc-grid2"},
+        h("div",{}, h("div",{class:"bc-lbl"}, "Mahsulot nomi *"), name),
+        h("div",{}, h("div",{class:"bc-lbl"}, "Telegram komanda *"), h("div",{class:"bc-cmdbox"}, h("span",{}, "/"), cmd))),
+      h("div",{}, h("div",{class:"bc-lbl"}, "Komanda tavsifi (Menu'da ko'rinadi) *"), desc),
+      h("label",{class:"bc-inline"}, h("span",{class:"bc-switch"}, act, h("span",{class:"bc-slider"})), " Faol — menyuda ko'rinadi va fayllar yuboriladi"),
+      h("div",{class:"bc-lbl"}, "Fayllar (yuborilish tartibida) *"),
+      drop, progress, fileList, picker, err);
+    bcModal(isNew ? "＋ Yangi mahsulot" : "✏️ /" + orig.cmd, body, close => [
+      h("button",{class:"bc-btn ghost", onclick:close}, "Bekor qilish"),
+      h("button",{class:"bc-btn primary", onclick:()=>{
+        err.textContent = "";
+        if (uploading) { err.textContent = "Fayllar yuklanishini kuting."; return; }
+        const c = cmd.value.trim();
+        if (!/^[a-z0-9_]{1,32}$/.test(c)) { err.textContent = "Komanda: faqat lotin kichik harf, raqam va _ (1–32)."; return; }
+        if (["start","help","katalog","metovel_ru","velmam_ru"].includes(c)) { err.textContent = `/${c} tizim komandasi — boshqa nom tanlang.`; return; }
+        if (rows.some(r => r !== orig && r.cmd === c)) { err.textContent = `/${c} allaqachon mavjud.`; return; }
+        if (!name.value.trim()) { err.textContent = "Mahsulot nomini kiriting."; return; }
+        if (!desc.value.trim()) { err.textContent = "Tavsifni kiriting."; return; }
+        if (!p.files.length) { err.textContent = "Kamida bitta fayl biriktiring."; return; }
+        const next = {cmd:c, name:name.value.trim(), desc:desc.value.trim(), active:act.checked, files:p.files};
+        if (isNew) rows.unshift(next); else rows[rows.indexOf(orig)] = next;
+        close(); drawAll(); bcToast("Tayyor. O'zgarishlar kuchga kirishi uchun «Saqlash va sinxronlash»ni bosing.", "info");
+      }}, isNew ? "Qo'shish" : "Qo'llash"),
+    ]);
+    setTimeout(()=> (isNew ? name : desc).focus(), 50);
+  }
+
+  function afterSync(sync){
+    st.needs_sync = !sync.ok;
+    if (sync.ok) st.sync = {synced_at: sync.synced_at};
+    return sync.ok ? `Telegram menyusi yangilandi ✓ (${sync.count} ta)` : `⚠️ Saqlandi, lekin Telegram'ga yuborilmadi: ${sync.error}. «Sync Telegram»ni bosing.`;
+  }
+
+  async function saveAll(){
+    if (busy || !isDirty()) return;
+    const bad = rows.find(p => !p.files.length);
+    if (bad) { bcToast(`/${bad.cmd}: fayl biriktirilmagan`, "err"); return; }
+    busy = true; drawProducts();
+    try {
+      const r = await botCall("bot-catalog", {rows, expected_updated_at: st.updated_at});
+      st.updated_at = r.updated_at; st.source = "db";
+      snapshot = JSON.stringify(rows);
+      bcToast("Saqlandi ✓  " + afterSync(r.sync), r.sync.ok ? "ok" : "err");
+    } catch(e){
+      if (e.status === 409) { bcToast("Boshqa admin shu vaqtda o'zgartirgan. Sahifa yangilanmoqda — o'zgarishlarni qayta kiriting.", "err"); BOT_DIRTY = false; setTimeout(()=>loadBot(content), 1800); }
+      else bcToast("Saqlanmadi: " + e.message, "err");
+    } finally { busy = false; drawAll(); }
+  }
+
+  async function syncNow(){
+    if (busy) return;
+    busy = true; drawProducts();
+    try { const r = await botCall("bot-sync", {}); bcToast(afterSync({ok:true, ...r}), "ok"); }
+    catch(e){ bcToast("Telegram'ga yuborilmadi: " + e.message, "err"); }
+    finally { busy = false; drawAll(); }
+  }
+
+  // ---------------- SETTINGS ----------------
+  function drawSettings(){
+    const t = {...st.texts};
+    const err = h("div",{class:"err"});
+    const field = (k, label, rowsN = 1, ph = "") => {
+      const el = rowsN > 1 ? h("textarea",{class:"bc-in", rows:String(rowsN), placeholder:ph}) : h("input",{class:"bc-in", placeholder:ph});
+      el.value = t[k] ?? ""; el.oninput = () => { t[k] = el.value; preview(); };
+      return h("div",{class:"bc-field"}, h("div",{class:"bc-lbl"}, label), el);
+    };
+    const pair = (base, label, rowsN = 1) => h("div",{class:"bc-pair"},
+      field(base + "_uz", "🇺🇿 " + label, rowsN), field(base + "_ru", "🇷🇺 " + label + " — ixtiyoriy", rowsN));
+    const toggle = (k, label) => { const c = h("input",{type:"checkbox"}); c.checked = !!t[k]; c.onchange = () => { t[k] = c.checked; preview(); };
+      return h("label",{class:"bc-inline"}, h("span",{class:"bc-switch"}, c, h("span",{class:"bc-slider"})), " " + label); };
+    const prevBox = h("div",{class:"bc-tg"});
+    function preview(){
+      const list = rows.filter(r=>r.active).slice(0,4).map(r=>`/${r.cmd} — ${r.desc}`).join("\n") + (rows.filter(r=>r.active).length > 4 ? "\n…" : "");
+      prevBox.replaceChildren(...[
+        h("div",{class:"bc-tg-head"}, "Telegram ko'rinishi · /start"),
+        h("div",{class:"bc-bubble"}, t.maintenance ? (t.maintenance_uz || "") : (t.start_uz || "") + (t.show_list_in_start ? "\n" + list : "")),
+        t.miniapp_url && !t.maintenance ? h("div",{class:"bc-tg-btn"}, t.miniapp_button_uz || "📱 Mini App") : null,
+        h("div",{class:"bc-bubble"}, (t.caption_uz || "").replace("{name}", rows[0]?.name || "AXAGYL")),
+      ].filter(Boolean));
+    }
+    const save = h("button",{class:"bc-btn primary", onclick: async ()=>{
+      if (busy) return; err.textContent = ""; busy = true; save.disabled = true;
+      try {
+        const r = await botCall("bot-texts", {texts: t, expected_updated_at: st.texts_updated_at});
+        st.texts = r.texts; st.texts_updated_at = r.texts_updated_at;
+        bcToast("Sozlamalar saqlandi ✓  " + afterSync(r.sync), r.sync.ok ? "ok" : "err"); drawStats();
+      } catch(e){ if (e.status === 409) { err.textContent = "Boshqa admin o'zgartirgan — sahifani yangilang."; } else err.textContent = e.message; }
+      finally { busy = false; save.disabled = false; }
+    }}, "💾 Sozlamalarni saqlash");
+    pane.replaceChildren(h("div",{class:"bc-settings"},
+      h("div",{class:"bc-form"},
+        h("div",{class:"bc-card"}, h("h3",{}, "Holat"),
+          toggle("maintenance", "Texnik tanaffus — bot fayl yubormaydi, faqat tanaffus xabarini beradi"),
+          toggle("show_list_in_start", "/start xabari ostida komandalar ro'yxatini ko'rsatish"),
+          pair("maintenance", "Tanaffus xabari", 2)),
+        h("div",{class:"bc-card"}, h("h3",{}, "Salomlashuv va komandalar"),
+          pair("start", "/start (salomlashuv) matni", 5),
+          pair("help", "/help matni (bo'sh = /start)", 3),
+          pair("katalog", "/katalog sarlavhasi", 2),
+          field("menu_katalog", "Menu'dagi /katalog tavsifi")),
+        h("div",{class:"bc-card"}, h("h3",{}, "Javoblar"),
+          pair("caption", "Fayl izohi ({name} = mahsulot nomi)"),
+          pair("not_found_cmd", "Komanda topilmaganda"),
+          pair("not_found_text", "Matn bo'yicha topilmaganda (faqat shaxsiy chat)"),
+          pair("unavailable", "Server vaqtincha ishlamaganda")),
+        h("div",{class:"bc-card"}, h("h3",{}, "Mini App"),
+          field("miniapp_url", "Mini App URL (https://...) — bo'sh bo'lsa tugma chiqmaydi", 1, "https://abdurasul20026356-wq.github.io/wellmed-miniapp/"),
+          h("div",{class:"bc-pair"}, field("miniapp_button_uz", "🇺🇿 Tugma matni"), field("miniapp_button_ru", "🇷🇺 Tugma matni")),
+          h("p",{class:"bc-hint"}, "Tugma /start xabari ostida faqat shaxsiy chatda chiqadi. Bot profilidagi Main Mini App sozlamasi o'zgarmaydi.")),
+        err, h("div",{class:"bc-actions"}, save)),
+      h("div",{class:"bc-side"}, prevBox, h("p",{class:"bc-hint"}, "Rus tilidagi Telegram foydalanuvchilariga 🇷🇺 matnlar yuboriladi (to'ldirilgan bo'lsa). Guruhlarga hech qanday xabar avtomatik yuborilmaydi."))));
+    preview();
+  }
+
+  // ---------------- HISTORY ----------------
+  async function drawHistory(){
+    pane.replaceChildren(h("div",{class:"bc-loading"}, h("div",{class:"bc-spin"}), "Tarix yuklanmoqda..."));
+    let items;
+    try { items = (await botCall("bot-history")).items; } catch(e){ pane.replaceChildren(h("div",{class:"err"}, e.message)); return; }
+    const ICON = {update:"📝", restore:"⏪", texts:"⚙️", upload:"📎", sync:"🔄"};
+    const LABEL = {update:"Mahsulotlar o'zgartirildi", restore:"Oldingi holat tiklandi", texts:"Bot sozlamalari o'zgartirildi", upload:"Fayl yuklandi", sync:"Telegram menyusi yangilandi"};
+    const chips = s => {
+      const out = [];
+      const add = (arr, cls, lbl) => arr?.length && out.push(h("span",{class:"bc-chip " + cls}, lbl + ": " + arr.map(c=>"/"+c).join(", ")));
+      add(s.added,"ok","＋ qo'shildi"); add(s.removed,"bad","− o'chirildi"); add(s.hidden,"muted","yashirildi"); add(s.shown,"ok","faollashtirildi"); add(s.edited,"info","tahrirlandi");
+      if (s.reordered) out.push(h("span",{class:"bc-chip info"}, "tartib o'zgardi"));
+      return out.length ? out : [h("span",{class:"bc-chip muted"}, "o'zgarish yo'q")];
+    };
+    const restore = async (it, which) => {
+      if (!confirm(which === "before" ? "Shu o'zgarishdan OLDINGI holatga qaytarilsinmi?" : "Mahsulotlar ro'yxati shu o'zgarishdan KEYINGI holatga qaytarilsinmi?")) return;
+      try {
+        const r = await botCall("bot-restore", {log_id: it.id, which, expected_updated_at: st.updated_at});
+        bcToast("Tiklandi ✓  " + afterSync(r.sync), r.sync.ok ? "ok" : "err");
+        BOT_DIRTY = false; await loadBot(content);
+      } catch(e){ bcToast(e.status === 409 ? "Ro'yxat shu vaqtda o'zgargan — qayta urinib ko'ring." : e.message, "err"); }
+    };
+    pane.replaceChildren(h("div",{class:"bc-timeline"}, items.length ? items.map(it => h("div",{class:"bc-tl"},
+      h("div",{class:"bc-tl-ico"}, ICON[it.action] || "•"),
+      h("div",{class:"bc-tl-body"},
+        h("div",{class:"bc-tl-top"}, h("b",{}, LABEL[it.action] || it.action), h("span",{}, it.admin + " · " + fmtTime(it.at))),
+        it.summary ? h("div",{class:"bc-chips"}, chips(it.summary)) : null,
+        it.file ? h("div",{class:"bc-tl-sub"}, it.file) : null,
+        it.action === "sync" ? h("div",{class:"bc-tl-sub"}, (it.auto ? "Avtomatik" : "Qo'lda") + (it.count ? ` · ${it.count} ta komanda` : "")) : null,
+        it.restorable ? h("div",{class:"bc-actions"},
+          h("button",{class:"bc-btn ghost sm", onclick:()=>restore(it,"after")}, "⏪ Shu holatga qaytarish"),
+          h("button",{class:"bc-btn ghost sm", onclick:()=>restore(it,"before")}, "↶ Bu o'zgarishni bekor qilish")) : null)
+    )) : h("div",{class:"bc-empty"}, "Hali o'zgarishlar yo'q")));
+  }
+
+  // ---------------- STATUS ----------------
+  async function drawStatus(){
+    pane.replaceChildren(h("div",{class:"bc-loading"}, h("div",{class:"bc-spin"}), "Telegram'dan so'ralmoqda..."));
+    try {
+      const s = await botCall("bot-status"); const w = s.webhook;
+      const tile = (b, l, cls) => h("div",{class:"bc-stat " + cls}, h("div",{class:"bc-stat-num"}, b), h("div",{class:"bc-stat-lbl"}, l));
+      pane.replaceChildren(
+        h("div",{class:"bc-stats"},
+          tile("@" + s.bot, "Bot", ""),
+          tile(s.maintenance ? "🛠 Tanaffus" : "● Ishlayapti", "Rejim", s.maintenance ? "warn" : "ok"),
+          tile(w.url_ok ? "✓ To'g'ri" : "✕ Boshqa", "Webhook", w.url_ok ? "ok" : "bad"),
+          tile(String(w.pending ?? "—"), "Kutilayotgan xabarlar", w.pending ? "warn" : "ok"),
+          tile(w.last_error ? "⚠️" : "✓", w.last_error ? w.last_error + " · " + fmtTime(w.last_error_at) : "Xato yo'q", w.last_error ? "warn" : "ok")),
+        h("div",{class:"bc-card"}, h("h3",{}, "Telegram menyulari"),
+          h("table",{class:"bc-table"}, h("tr",{}, h("th",{},"Ko'lam"), h("th",{},"Komandalar"), h("th",{},"Izoh")),
+            s.commands.map(c => h("tr",{}, h("td",{}, c.scope), h("td",{}, c.count === null ? "—" : String(c.count)),
+              h("td",{class:"muted"}, c.scope === "default" ? "Asosiy menyu — Saqlash shu yerga yozadi" : c.count ? "⚠️ Alohida menyu bor — bu yerdagi foydalanuvchilar uni ko'radi" : "Bo'sh (asosiy menyu ishlatiladi)"))))));
+    } catch(e){ pane.replaceChildren(h("div",{class:"err"}, "Holatni olib bo'lmadi: " + e.message)); }
+  }
+
+  content.replaceChildren(
+    h("div",{class:"bc-head"},
+      h("div",{}, h("h2",{}, "🤖 Bot Control"),
+        h("p",{class:"sub"}, "@WMF_Produkt_Bot — mahsulotlar, komandalar, fayllar va bot sozlamalari. Faqat SUPER ADMIN. Guruhlarga hech qanday e'lon yuborilmaydi."))),
+    statGrid, tabsBar, pane);
+  drawStats(); drawTabs(); drawPane();
 }
 
 async function loadAdmins(content){
