@@ -340,7 +340,7 @@ function BootstrapCard(onDone){
   const err = h("div", {class:"err"});
   const secretInput = h("input", {type:"password", placeholder:"Supabase secret: ADMIN_BOOTSTRAP_SECRET"});
   const userInput = h("input", {placeholder:"admin"});
-  const passInput = h("input", {type:"password", placeholder:"kamida 10 belgi"});
+  const passInput = h("input", {type:"password", placeholder:"masalan: Apple0708"});
   return h("div", {class:"card"},
     h("h1",{}, "Birinchi SUPER ADMIN"),
     h("p",{class:"sub"}, "Faqat admin_users jadvali bo'sh bo'lgandagina ishlaydi. Bootstrap secret — Supabase Edge Function Secrets'da ADMIN_BOOTSTRAP_SECRET nomi bilan siz o'zingiz qo'ygan qiymat."),
@@ -350,7 +350,7 @@ function BootstrapCard(onDone){
     h("button",{class:"btn-primary", onclick: async ()=>{
       err.textContent = "";
       const r = await authCall("bootstrap", {method:"POST", headers:{"X-Bootstrap-Secret": secretInput.value}, body:{username:userInput.value.trim(), password:passInput.value}});
-      if (!r.ok) { err.textContent = {already_bootstrapped:"Admin allaqachon mavjud — bu ekran endi ishlamaydi.", bootstrap_disabled:"ADMIN_BOOTSTRAP_SECRET sozlanmagan.", unauthorized:"Secret noto'g'ri.", password_too_short:"Parol juda qisqa (kamida 10 belgi)."}[r.data.error] || "Xatolik yuz berdi."; return; }
+      if (!r.ok) { err.textContent = {already_bootstrapped:"Admin allaqachon mavjud — bu ekran endi ishlamaydi.", bootstrap_disabled:"ADMIN_BOOTSTRAP_SECRET sozlanmagan.", unauthorized:"Secret noto'g'ri.", password_too_short:"Parol kamida 8 belgi bo'lsin: katta harf, kichik harf va raqam (masalan: Apple0708)."}[r.data.error] || "Xatolik yuz berdi."; return; }
       err.className = "ok-msg"; err.textContent = "Yaratildi! Endi shu login bilan kiring.";
       setTimeout(onDone, 1200);
     }}, "Yaratish"),
@@ -892,12 +892,13 @@ async function loadAdmins(content){
 
   // New admin form
   const newUser = h("input",{placeholder:"username"});
-  const newPass = h("input",{type:"password",placeholder:"parol (kamida 10 belgi)"});
+  const newPass = h("input",{type:"password",placeholder:"parol (masalan: Apple0708)", title:"Kamida 8 belgi: katta harf + kichik harf + raqam"});
   const newRole = h("select",{}, roles.map(r=>h("option",{value:r},r)));
   const createBtn = h("button",{class:"btn-primary", style:"width:auto;padding:9px 18px;margin-top:0", onclick: async ()=>{
     err.textContent = "";
+    if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(newPass.value)) { err.textContent = "Parol kamida 8 belgi bo'lsin: katta harf, kichik harf va raqam (masalan: Apple0708)."; return; }
     const r = await authCall("admins", {method:"POST", body:{username:newUser.value.trim(), password:newPass.value, role:newRole.value}});
-    if (!r.ok) { err.textContent = {username_taken:"Bu username band.", password_too_short:"Parol juda qisqa.", forbidden:"Faqat SUPER ADMIN SUPER ADMIN yarata oladi."}[r.data.error] || "Xatolik."; return; }
+    if (!r.ok) { err.textContent = {username_taken:"Bu username band.", password_too_short:"Parol kamida 8 belgi bo'lsin: katta harf, kichik harf va raqam (masalan: Apple0708).", forbidden:"Faqat SUPER ADMIN SUPER ADMIN yarata oladi."}[r.data.error] || "Xatolik."; return; }
     newUser.value=""; newPass.value="";
     const relist = await authCall("admins"); listRes.data.admins = relist.data.admins; rows();
   }}, "+ Admin qo'shish");
