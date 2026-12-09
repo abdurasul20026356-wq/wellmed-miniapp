@@ -327,9 +327,10 @@ function LoginScreen(){
             render();
           }}, "Kirish"),
           err,
-          h("button",{class:"btn-link", onclick: ()=>{mode="bootstrap"; draw();}}, "Birinchi marta sozlash (SUPER ADMIN yaratish)")
+          h("button",{class:"btn-link", onclick: ()=>{mode="bootstrap"; draw();}}, "Birinchi marta sozlash (SUPER ADMIN yaratish)"),
+          h("button",{class:"btn-link", onclick: ()=>{mode="recover"; draw();}}, "Parolni unutdingizmi? Tiklash")
         )
-      : BootstrapCard(()=>{mode="login"; draw();});
+      : mode === "recover" ? RecoverCard(()=>{mode="login"; draw();}) : BootstrapCard(()=>{mode="login"; draw();});
     wrap.append(card);
   }
   draw();
@@ -354,6 +355,34 @@ function BootstrapCard(onDone){
       err.className = "ok-msg"; err.textContent = "Yaratildi! Endi shu login bilan kiring.";
       setTimeout(onDone, 1200);
     }}, "Yaratish"),
+    err,
+    h("button",{class:"btn-link", onclick: onDone}, "← Login ekraniga qaytish")
+  );
+}
+
+function RecoverCard(onDone){
+  const err = h("div", {class:"err"});
+  const secretInput = h("input", {type:"password", placeholder:"Supabase secret: ADMIN_BOOTSTRAP_SECRET", autocomplete:"off"});
+  const userInput = h("input", {placeholder:"username (masalan: Abdurasul0708)"});
+  const passInput = h("input", {type:"password", placeholder:"yangi parol (masalan: Apple0708)", autocomplete:"new-password"});
+  const pass2Input = h("input", {type:"password", placeholder:"yangi parolni takrorlang", autocomplete:"new-password"});
+  return h("div", {class:"card"},
+    h("h1",{}, "Parolni tiklash"),
+    h("p",{class:"sub"}, "Faqat loyiha egasi uchun. Supabase → Edge Functions → Secrets'dagi ADMIN_BOOTSTRAP_SECRET qiymati kerak. Hisob qayta yoqiladi, blok olib tashlanadi, eski sessiyalar yopiladi."),
+    h("label",{}, "Bootstrap secret"), secretInput,
+    h("label",{}, "Username"), userInput,
+    h("label",{}, "Yangi parol"), passInput,
+    h("label",{}, "Yangi parol (takror)"), pass2Input,
+    h("button",{class:"btn-primary", onclick: async ()=>{
+      err.className = "err"; err.textContent = "";
+      if (passInput.value !== pass2Input.value) { err.textContent = "Parollar bir xil emas."; return; }
+      if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(passInput.value)) { err.textContent = "Parol kamida 8 belgi bo'lsin: katta harf, kichik harf va raqam (masalan: Apple0708)."; return; }
+      const r = await authCall("recover", {method:"POST", headers:{"X-Bootstrap-Secret": secretInput.value}, body:{username:userInput.value.trim(), password:passInput.value}});
+      if (!r.ok) { err.textContent = {unauthorized:"Secret noto'g'ri.", not_found:"Bunday username topilmadi (katta-kichik harf farq qiladi).", rate_limited:"Juda ko'p urinish. 15 daqiqadan so'ng qayta urinib ko'ring.", bootstrap_disabled:"ADMIN_BOOTSTRAP_SECRET Supabase'da sozlanmagan.", password_too_short:"Parol qoidaga mos emas."}[r.data.error] || "Xatolik yuz berdi."; return; }
+      secretInput.value = ""; passInput.value = ""; pass2Input.value = "";
+      err.className = "ok-msg"; err.textContent = "Parol yangilandi! Endi yangi parol bilan kiring.";
+      setTimeout(onDone, 1500);
+    }}, "Parolni yangilash"),
     err,
     h("button",{class:"btn-link", onclick: onDone}, "← Login ekraniga qaytish")
   );
