@@ -160,7 +160,7 @@ code.cmd{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--mint
 </style>
 
 <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
-<div id="splash"><div class="inner"><img id="splashLogo" alt="WELL MED PHARM"><div class="cap" id="splashTag">Born to care &amp; cure</div></div></div>
+<div id="splash"><div class="inner"><img id="splashLogo" alt="WELL MED PHARM"><div class="cap" id="splashTag">Born to care &amp; cure</div><div class="cap" id="splashSub" style="letter-spacing:.06em;color:var(--brand,#168C68);font-weight:600">Healthcare • Quality • Innovation</div></div></div>
 <main id="app"></main>
 <nav class="nav" id="nav" hidden><div class="in glass" id="navIn"></div></nav>
 <div class="scrim" id="scrim"></div>
@@ -223,7 +223,7 @@ const api = {
     if(!BACKEND_CONFIGURED) throw new Error("backend_not_configured");
     const res = await fetch(this.base()+path, Object.assign({headers:this.headers()}, opts||{}));
     const j = await res.json().catch(()=>({}));
-    if(!res.ok) throw new Error(j.error || "request_failed");
+    if(!res.ok){ if(j.error==="blocked") blockedBanner(); throw new Error(j.error || "request_failed"); }
     return j;
   },
   async authPing(){
@@ -264,7 +264,7 @@ let favSlugs = new Set(); // slugs the patient has saved, kept in sync with the 
 /* ---------- i18n ---------- */
 const T = {
 uz:{
- preview:"PREVIEW · backend ulanmagan", tag:"Born to care & cure",
+ blocked:"Hisobingiz vaqtincha cheklangan. Savollar bo‘yicha WELL MED PHARM bilan bog‘laning.", offline:"Internet aloqasi yo‘q. Ulanish tiklangach ma’lumotlar yangilanadi.", preview:"PREVIEW · backend ulanmagan", tag:"Born to care & cure",
  chooseLang:"Tilni tanlang", langHint:"Keyin Sozlamalarda o'zgartirishingiz mumkin.",
  welcome:"Assalomu alaykum! 👋", welcomeSub:"Well Med Pharm platformasiga xush kelibsiz. Mahsulotlar, yo'riqnomalar va buyurtmalar — bir joyda.",
  next:"Davom etish", who:"Platformaga kim sifatida kirasiz?", whoSub:"Rolingizga qarab kerakli bo'limlar ochiladi.",
@@ -301,7 +301,7 @@ uz:{
  supportTitle:"Support", supportSub:"Savolingiz bormi? Biz sizga yordam beramiz.",
  sup:{operator:"Operator bilan bog'lanish",tg:"Telegram orqali yozish",order:"Buyurtma bo'yicha savol",product:"Mahsulot bo'yicha savol",problem:"Muammo haqida xabar berish",other:"Boshqa savol"},
  supNote:"Ticket (SUP-000123) yaratish Faza 4 da ulanadi. Hozircha botga yozishingiz mumkin.",
- profile:"Profilim", role:"Rol", org:"Tashkilot", region:"Hudud", verif:"Tasdiqlash", verifPending:"🟡 Tekshirilmoqda", phone:"Telefon",
+ profile:"Profilim", role:"Rol", org:"Tashkilot", region:"Hudud", verif:"Tasdiqlash", verifPending:"🟡 Tekshirilmoqda", verifOk:"✅ Tasdiqlangan", verifNA:"Talab qilinmaydi", phone:"Telefon",
  settings:"Sozlamalar", language:"Til", theme:"Mavzu", themeAuto:"Telegram / tizim", reset:"Previewni qaytadan boshlash", resetDone:"Qayta boshlandi",
  notConnected:"NOT CONNECTED YET", soonTitle:"Bu bo'lim tayyorlanmoqda", soonBody:"Ushbu funksiya reja bo'yicha keyingi fazada backend bilan ulanadi. Soxta ma'lumot ko'rsatmaslik uchun hozircha bo'sh.",
  phase:"Faza", close:"Yopish",
@@ -327,7 +327,7 @@ uz:{
  }
 },
 ru:{
- preview:"PREVIEW · бэкенд не подключён", tag:"Born to care & cure",
+ blocked:"Ваш аккаунт временно ограничен. По вопросам свяжитесь с WELL MED PHARM.", offline:"Нет подключения к интернету. Данные обновятся после восстановления связи.", preview:"PREVIEW · бэкенд не подключён", tag:"Born to care & cure",
  chooseLang:"Выберите язык", langHint:"Позже можно изменить в настройках.",
  welcome:"Здравствуйте! 👋", welcomeSub:"Добро пожаловать на платформу Well Med Pharm. Продукция, инструкции и заказы — в одном месте.",
  next:"Продолжить", who:"Кто вы на платформе?", whoSub:"Разделы откроются в зависимости от вашей роли.",
@@ -364,7 +364,7 @@ ru:{
  supportTitle:"Поддержка", supportSub:"Есть вопрос? Мы поможем.",
  sup:{operator:"Связаться с оператором",tg:"Написать в Telegram",order:"Вопрос по заказу",product:"Вопрос по препарату",problem:"Сообщить о проблеме",other:"Другой вопрос"},
  supNote:"Создание тикета (SUP-000123) подключится в фазе 4. Пока можно написать боту.",
- profile:"Мой профиль", role:"Роль", org:"Организация", region:"Регион", verif:"Проверка", verifPending:"🟡 На проверке", phone:"Телефон",
+ profile:"Мой профиль", role:"Роль", org:"Организация", region:"Регион", verif:"Проверка", verifPending:"🟡 На проверке", verifOk:"✅ Подтверждено", verifNA:"Не требуется", phone:"Телефон",
  settings:"Настройки", language:"Язык", theme:"Тема", themeAuto:"Telegram / система", reset:"Начать preview заново", resetDone:"Начато заново",
  notConnected:"NOT CONNECTED YET", soonTitle:"Раздел в разработке", soonBody:"Функция подключится к бэкенду в следующей фазе. Чтобы не показывать фальшивые данные, пока раздел пуст.",
  phase:"Фаза", close:"Закрыть",
@@ -390,7 +390,7 @@ ru:{
  }
 },
 en:{
- preview:"PREVIEW · backend not connected", tag:"Born to care & cure",
+ blocked:"Your account is temporarily restricted. Please contact WELL MED PHARM.", offline:"You are offline. Data will refresh when the connection is back.", preview:"PREVIEW · backend not connected", tag:"Born to care & cure",
  chooseLang:"Choose your language", langHint:"You can change it later in Settings.",
  welcome:"Welcome! 👋", welcomeSub:"Welcome to the Well Med Pharm platform. Products, leaflets and orders — all in one place.",
  next:"Continue", who:"How will you use the platform?", whoSub:"We'll open the sections that fit your role.",
@@ -427,7 +427,7 @@ en:{
  supportTitle:"Support", supportSub:"Have a question? We're here to help.",
  sup:{operator:"Contact an operator",tg:"Write on Telegram",order:"Question about an order",product:"Question about a product",problem:"Report a problem",other:"Other question"},
  supNote:"Support tickets (SUP-000123) are connected in phase 4. For now you can message the bot.",
- profile:"My profile", role:"Role", org:"Organization", region:"Region", verif:"Verification", verifPending:"🟡 Under review", phone:"Phone",
+ profile:"My profile", role:"Role", org:"Organization", region:"Region", verif:"Verification", verifPending:"🟡 Under review", verifOk:"✅ Verified", verifNA:"Not required", phone:"Phone",
  settings:"Settings", language:"Language", theme:"Theme", themeAuto:"Telegram / system", reset:"Restart the preview", resetDone:"Restarted",
  notConnected:"NOT CONNECTED YET", soonTitle:"This section is on the way", soonBody:"It will be connected to the backend in an upcoming phase. It stays empty until then so we never show fake data.",
  phase:"Phase", close:"Close",
@@ -591,10 +591,12 @@ function vSupport(){
    </div><div class="notice"><span>ℹ️</span><span>${esc(t().supNote)}</span></div></div>`;
 }
 let patientCounts=null;
+let roleVerified=null; /* server truth: true only after an admin confirmed the self-declared role */
 function refreshPatientCounts(){
-  if(!(BACKEND_CONFIGURED && tg && tg.initData && S.role==="PATIENT")) return;
-  api.fetchProfile().then(j=>{ patientCounts=j&&j.counts||null; if(S.step==="main"&&S.tab==="profile") render(); }).catch(()=>{});
+  if(!(BACKEND_CONFIGURED && tg && tg.initData && S.role)) return;
+  api.fetchProfile().then(j=>{ patientCounts=S.role==="PATIENT"?(j&&j.counts||null):null; roleVerified=!!(j&&j.role_verified); if(S.step==="main"&&S.tab==="profile") render(); }).catch(()=>{});
 }
+function verifText(){ if(S.role==="PATIENT") return t().verifNA||"—"; return roleVerified===true ? (t().verifOk||"✅") : t().verifPending; }
 function vProfile(){
   const p=S.profile||{};
   const name=[p.first,p.last].filter(Boolean).join(" ")||p.resp||"—";
@@ -604,7 +606,7 @@ function vProfile(){
   return `${header(false)}<div class="screen stack"><h1 class="h1">${esc(t().profile)}</h1>
    <div class="glass" style="padding:18px"><dl class="kv">
     <dt>👤</dt><dd>${esc(name)}</dd><dt>${esc(t().phone)}</dt><dd>${esc(p.phone||"—")}</dd><dt>${esc(t().role)}</dt><dd>${ROLE_ICON[S.role]} ${esc(t().roles[S.role])}</dd>
-    <dt>${esc(t().org)}</dt><dd>${esc(org)}</dd><dt>${esc(t().region)}</dt><dd>${esc(region)}</dd><dt>${esc(t().verif)}</dt><dd>${esc(t().verifPending)}</dd></dl></div>
+    <dt>${esc(t().org)}</dt><dd>${esc(org)}</dd><dt>${esc(t().region)}</dt><dd>${esc(region)}</dd><dt>${esc(t().verif)}</dt><dd>${esc(verifText())}</dd></dl></div>
    ${S.role==="PATIENT"&&patientCounts?`<div class="glass list">
     <button class="li" data-tile="myRequests"><span class="l">📋 <b>${esc(t().tiles.myRequests[0])}</b></span><span class="cap">${patientCounts.requests??0}</span></button>
     <button class="li" data-tile="saved"><span class="l">❤️ <b>${esc(t().tiles.saved[0])}</b></span><span class="cap">${patientCounts.favorites??0}</span></button>
@@ -619,8 +621,13 @@ function vProfile(){
 }
 
 /* ---------- sheets ---------- */
-function openSheet(html){$("#sheetBody").innerHTML=html;$("#scrim").classList.add("on");$("#sheet").classList.add("on")}
-function closeSheet(){$("#scrim").classList.remove("on");$("#sheet").classList.remove("on")}
+function openSheet(html){$("#sheetBody").innerHTML=html;$("#scrim").classList.add("on");$("#sheet").classList.add("on");tgBack(true)}
+function closeSheet(){$("#scrim").classList.remove("on");$("#sheet").classList.remove("on");tgBack(false)}
+/* Telegram integration (2.0): native Back button closes sheets; header/background follow the app theme */
+function tgBack(on){try{if(tg&&tg.BackButton){on?tg.BackButton.show():tg.BackButton.hide()}}catch(e){}}
+function syncTgTheme(){try{if(!tg)return;const bg=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();if(/^#[0-9a-f]{6}$/i.test(bg)){tg.setHeaderColor&&tg.setHeaderColor(bg);tg.setBackgroundColor&&tg.setBackgroundColor(bg)}}catch(e){}}
+function blockedBanner(){let b=document.getElementById("blockedBanner");if(!b){b=document.createElement("div");b.id="blockedBanner";b.setAttribute("role","alert");b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 90px);z-index:60;max-width:440px;width:calc(100% - 32px);padding:12px 14px;border-radius:14px;background:var(--danger,#c0392b);color:#fff;font-weight:600;text-align:center;box-shadow:var(--shadow)";document.body.appendChild(b)}b.textContent=t().blocked||"Account restricted"}
+function netBanner(){const off=typeof navigator!=="undefined"&&navigator.onLine===false;let b=document.getElementById("netBanner");if(!off){if(b)b.remove();return}if(!b){b=document.createElement("div");b.id="netBanner";b.setAttribute("role","status");b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);z-index:60;max-width:440px;width:calc(100% - 32px);padding:10px 14px;border-radius:14px;background:var(--warn);color:#fff;font-weight:600;text-align:center;box-shadow:var(--shadow)";document.body.appendChild(b)}b.textContent=t().offline||"Offline"}
 function cmdBlock(cmd,label){
   return `<div class="glass stack" style="padding:14px;gap:10px"><b>${esc(label)}</b><span class="cap">${esc(t().leafletHow)}</span>
    <div class="row between"><code class="cmd">/${cmd}</code><div class="row"><button class="btn btn-ghost btn-sm" data-copy="/${cmd}">${esc(t().copy)}</button><a class="btn btn-primary btn-sm" style="width:auto" href="${BOT}" target="_blank" rel="noopener">${esc(t().openBot)}</a></div></div></div>`;
@@ -937,7 +944,8 @@ document.addEventListener("submit",e=>{
 });
 
 /* ---------- boot ---------- */
-if(tg){try{tg.ready();tg.expand()}catch(e){}}
+if(tg){try{tg.ready();tg.expand();tg.BackButton&&tg.BackButton.onClick(closeSheet);tg.onEvent&&tg.onEvent("themeChanged",syncTgTheme);syncTgTheme()}catch(e){}}
+window.addEventListener("online",netBanner);window.addEventListener("offline",netBanner);netBanner();
 $("#splashLogo").src=ASSETS.logo;
 render();
 setTimeout(()=>{$("#splash").classList.add("hide");setTimeout(()=>$("#splash").remove(),500)},1000);
