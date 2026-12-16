@@ -217,6 +217,30 @@
     .bc-stats{grid-template-columns:1fr 1fr;gap:8px} .bc-stat{padding:12px} .bc-stat:last-child{grid-column:1/-1} .bc-stat-num{font-size:20px}
   }
   @media (prefers-reduced-motion:reduce){ *{animation:none !important;transition:none !important} }
+
+  /* ================= DIGITAL 2.0 MODULES ================= */
+  .nav-group{font-size:10.5px;letter-spacing:.08em;color:var(--muted);padding:14px 10px 6px;font-weight:700}
+  .mx-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+  .mx-toolbar input,.mx-toolbar select{width:auto;padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:13px}
+  .mx-toolbar .mx-search{flex:1 1 240px;min-width:200px}
+  .mx-table td,.mx-table th{vertical-align:top}
+  .mx-table tr:hover td{background:var(--mint-soft)}
+  .mx-acts{white-space:nowrap;display:flex;gap:6px;flex-wrap:wrap}
+  .mx-pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px;font-size:12.5px}
+  .mx-pager .muted{margin-right:auto}
+  .muted{color:var(--muted)}
+  .mx-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;border:1px solid var(--border);white-space:nowrap}
+  .mx-pill.ok{color:var(--okc);border-color:rgba(74,222,128,.4)} .mx-pill.warn{color:var(--warn);border-color:rgba(251,191,36,.45)} .mx-pill.bad{color:var(--badc);border-color:rgba(248,113,113,.5)}
+  .mx-row{display:flex;gap:8px;align-items:center;margin-top:8px}
+  .mx-danger{color:var(--badc)!important}
+  .mx-form select,.bc-modal select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:14px}
+  .mx-check{width:20px;height:20px;accent-color:var(--accent)}
+  .mx-grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:14px}
+  .mx-chart{width:100%;height:200px;margin-top:10px;display:block}
+  .mx-pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:var(--panel2);padding:10px;border-radius:8px;max-height:50vh;overflow:auto}
+  .mx-matrix td{text-align:center} .mx-matrix td:first-child{text-align:left}
+  .mx-tabs .bc-tab.active{background:linear-gradient(135deg,var(--mint),var(--cyan));color:#042521}
+  @media (max-width:760px){ .nav-group{display:none} .mx-table{display:block;overflow-x:auto} .mx-toolbar .mx-search{flex-basis:100%} }
 </style>
 </head>
 <body>
@@ -235,34 +259,44 @@ const CONFIG = {
 const AUTH_BASE = CONFIG.SUPABASE_URL + "/functions/v1/admin-auth";
 const API_BASE = CONFIG.SUPABASE_URL + "/functions/v1/admin-api";
 
-const SIDEBAR = [
-  {key:"dashboard", icon:"🏠", label:"Dashboard", live:true},
-  {key:"users", icon:"👥", label:"Users"},
-  {key:"patients", icon:"🤒", label:"Patients"},
-  {key:"doctors", icon:"👨‍⚕️", label:"Doctors"},
-  {key:"pharmacies", icon:"💊", label:"Pharmacies"},
-  {key:"reps", icon:"🧑‍⚕️", label:"Medical Reps"},
-  {key:"products", icon:"💊", label:"Products"},
-  {key:"categories", icon:"📂", label:"Categories"},
-  {key:"symptoms", icon:"🩺", label:"Symptoms"},
-  {key:"product_symptom", icon:"🔗", label:"Product-Symptom"},
-  {key:"orders", icon:"🛒", label:"Orders"},
-  {key:"requests", icon:"📋", label:"Requests"},
-  {key:"support", icon:"📞", label:"Support"},
-  {key:"locations", icon:"📍", label:"Locations"},
-  {key:"notifications", icon:"🔔", label:"Notifications"},
-  {key:"files", icon:"📁", label:"Files"},
-  {key:"content", icon:"📝", label:"Content"},
-  {key:"design", icon:"🎨", label:"Design"},
-  {key:"miniapp", icon:"📱", label:"Mini App"},
-  {key:"bot", icon:"🤖", label:"Bot Control", live:true, superOnly:true},
-  {key:"languages", icon:"🌐", label:"Languages"},
-  {key:"reports", icon:"📊", label:"Reports"},
-  {key:"admins", icon:"👑", label:"Admins", live:true},
-  {key:"permissions", icon:"🔐", label:"Permissions"},
-  {key:"audit", icon:"📜", label:"Audit Logs", live:true},
-  {key:"settings", icon:"⚙️", label:"Settings"},
+// Sidebar groups (WELL MED DIGITAL 2.0). `live` = implemented here AND covered by tests; the
+// "tez orada" badge is shown only for entries that are not live.
+const SIDEBAR_GROUPS = [
+  ["OVERVIEW", [
+    {key:"dashboard", icon:"🏠", label:"Dashboard", live:true}]],
+  ["USER MANAGEMENT", [
+    {key:"users", icon:"👥", label:"Users", live:true},
+    {key:"patients", icon:"🤒", label:"Patients", live:true},
+    {key:"doctors", icon:"👨‍⚕️", label:"Doctors", live:true},
+    {key:"pharmacies", icon:"🏥", label:"Pharmacies", live:true},
+    {key:"reps", icon:"🧑‍💼", label:"Medical Reps", live:true}]],
+  ["PRODUCT MANAGEMENT", [
+    {key:"products", icon:"💊", label:"Products", live:true},
+    {key:"categories", icon:"📂", label:"Categories", live:true},
+    {key:"symptoms", icon:"🩺", label:"Symptoms", live:true},
+    {key:"product_symptom", icon:"🔗", label:"Product-Symptom", live:true}]],
+  ["OPERATIONS", [
+    {key:"orders", icon:"🛒", label:"Orders", live:true},
+    {key:"requests", icon:"📋", label:"Requests", live:true},
+    {key:"support", icon:"📞", label:"Support", live:true},
+    {key:"locations", icon:"📍", label:"Locations", live:true},
+    {key:"notifications", icon:"🔔", label:"Notifications", live:true}]],
+  ["CONTENT MANAGEMENT", [
+    {key:"files", icon:"📁", label:"Files", live:true},
+    {key:"content", icon:"📝", label:"Content", live:true},
+    {key:"design", icon:"🎨", label:"Design", live:true},
+    {key:"miniapp", icon:"📱", label:"Mini App", live:true},
+    {key:"bot", icon:"🤖", label:"Bot Control", live:true, superOnly:true},
+    {key:"languages", icon:"🌐", label:"Languages", live:true}]],
+  ["ANALYTICS", [
+    {key:"reports", icon:"📊", label:"Reports", live:true}]],
+  ["ADMINISTRATION", [
+    {key:"admins", icon:"👑", label:"Admins", live:true},
+    {key:"permissions", icon:"🔐", label:"Permissions", live:true, superOnly:true},
+    {key:"audit", icon:"📜", label:"Audit Logs", live:true, superOnly:true},
+    {key:"settings", icon:"⚙️", label:"Settings", live:true, superOnly:true}]],
 ];
+const SIDEBAR = SIDEBAR_GROUPS.flatMap(([, items]) => items);
 
 // ---- Theme (dark / light) ----
 function getTheme(){ try { return localStorage.getItem("wmf_theme") || "dark"; } catch { return "dark"; } }
@@ -275,6 +309,7 @@ const S = { token: sessionStorage.getItem("wmf_admin_token") || "", admin: null,
 function h(tag, attrs, ...children){
   const el = document.createElement(tag);
   for (const k in (attrs||{})) {
+    if (attrs[k] === null || attrs[k] === undefined || attrs[k] === false) continue;   // e.g. disabled:null => enabled
     if (k === "class") el.className = attrs[k];
     else if (k.startsWith("on")) el.addEventListener(k.slice(2), attrs[k]);
     else el.setAttribute(k, attrs[k]);
@@ -392,10 +427,14 @@ function AppShell(){
   const app = h("div", {class:"app"});
   const sidebar = h("div", {class:"sidebar"},
     h("div",{class:"brand"}, h("b",{}, "💊 Well Med Admin")),
-    SIDEBAR.filter(item => !item.superOnly || S.admin.role === "SUPER_ADMIN").map(item => h("a", {
-      class: "nav-item" + (item.key===S.route?" active":"") + (item.live?"":" disabled"),
-      onclick: ()=>{ if(item.live){ if (BOT_DIRTY && S.route==="bot" && item.key!=="bot" && !confirm("Saqlanmagan o'zgarishlar yo'qoladi. Davom etilsinmi?")) return; BOT_DIRTY=false; S.route = item.key; render(); } }
-    }, item.icon+" "+item.label, item.live?null:h("span",{class:"nav-badge"},"tez orada")))
+    SIDEBAR_GROUPS.map(([group, items]) => {
+      const visible = items.filter(item => !item.superOnly || S.admin.role === "SUPER_ADMIN");
+      if (!visible.length) return null;
+      return [h("div",{class:"nav-group"}, group), ...visible.map(item => h("a", {
+        class: "nav-item" + (item.key===S.route?" active":"") + (item.live?"":" disabled"),
+        onclick: ()=>{ if(item.live){ if (BOT_DIRTY && S.route==="bot" && item.key!=="bot" && !confirm("Saqlanmagan o'zgarishlar yo'qoladi. Davom etilsinmi?")) return; BOT_DIRTY=false; S.route = item.key; render(); } }
+      }, item.icon+" "+item.label, item.live?null:h("span",{class:"nav-badge"},"tez orada")))];
+    }).flat()
   );
   const content = h("div", {class:"content", id:"content"}, h("div",{},"Yuklanmoqda..."));
   const main = h("div", {class:"main"},
@@ -438,13 +477,38 @@ async function loadRoute(content){
       h("h2",{}, "Dashboard"),
       h("p",{class:"sub"}, "Barcha raqamlar — ma'lumotlar bazasidan jonli hisoblangan (soxta emas)."),
       h("div",{class:"stat-grid"}, cards.map(([label,num]) => h("div",{class:"stat-card"}, h("div",{class:"num"}, num == null ? "—" : String(num)), h("div",{class:"label"}, label)))),
-      h("div",{class:"note-box"}, "Grafiklar va qolgan bo'limlar (Users, Products, Orders va h.k.) keyingi bosqichda. Hozir ishlaydi: Dashboard, Bot Control (faqat SUPER ADMIN), Admins, Audit Logs.")
+      h("div",{class:"note-box"}, "Grafiklar va davr bo'yicha tahlil — 📊 Reports bo'limida. Bo'limlar sizning rolingiz ruxsatlariga qarab ochiladi; har bir amal serverda qayta tekshiriladi va audit logga yoziladi.")
     );
     return;
   }
   if (S.route === "bot") { await loadBot(content); return; }
   if (S.route === "admins") { await loadAdmins(content); return; }
   if (S.route === "audit") { await loadAudit(content); return; }
+  const ROLE_PAGES = { users:["", "👥 Users"], patients:["patient","🤒 Patients"], doctors:["doctor","👨‍⚕️ Doctors"],
+    pharmacies:["pharmacy","🏥 Pharmacies"], reps:["medical_representative","🧑‍💼 Medical Reps"] };
+  if (ROLE_PAGES[S.route]) { await loadUsers(content, ...ROLE_PAGES[S.route]); return; }
+  const SUBS = {
+    products:["💊 Products","Mahsulotlar katalogi. O'chirish = arxivlash (faol emas), ma'lumot yo'qolmaydi. Tibbiy matnlar faqat rasmiy yo'riqnomadan kiritiladi."],
+    categories:["📂 Categories","Mahsulot kategoriyalari (uz/ru/en)."],
+    symptoms:["🩺 Symptoms","Mini App'dagi simptomlar ro'yxati (uz/ru/en)."],
+    product_symptom:["🔗 Product-Symptom","Mahsulot ↔ simptom bog'lanishlari. Bu tashxis emas: Mini App'da faqat 'shifokor bilan maslahatlashing' ogohlantirishi bilan ko'rsatiladi (SYMPTOM_PRODUCT_MATCHING bilan o'chirish mumkin)."],
+    orders:["🛒 Orders","Buyurtmalar: holatni yangilash. Buyurtmalar o'chirilmaydi va boshqa foydalanuvchiga o'tkazilmaydi."],
+    requests:["📋 Requests","Bemor murojaatlari: holat va umumiy javob. Tashxis/retsept berilmaydi."],
+    support:["📞 Support","Support so'rovlari: holat va javob."],
+    locations:["📍 Locations","Ofis, ombor, dorixona va hamkor manzillari."],
+    notifications:["🔔 Notifications","Bildirishnoma qoralamalari. Yuborish serverda qulflangan (egasi ruxsat bermaguncha hech kimga ketmaydi)."],
+    files:["📁 Files","Media fayllar ro'yxati va ma'lumotlari. Yangi PDF/rasm yuklash — 🤖 Bot Control'da. O'chirish = arxiv (deleted_at)."],
+    languages:["🌐 Languages","Tarjimalar (uz / ru / en)."],
+    settings:["⚙️ Settings","Tizim sozlamalari (faqat SUPER ADMIN). Token, parol va kalitlar bu yerda SAQLANMAYDI — ular Supabase Secrets'da."],
+  };
+  if (SUBS[S.route]) { await loadCrud(content, S.route, { title: SUBS[S.route][0], sub: SUBS[S.route][1] }); return; }
+  if (S.route === "content") { tabbed(content, "📝 Content", "Mini App matn sahifalari va bloklari. Har bir saqlash versiya sifatida yoziladi.",
+    [["Sahifalar", p=>loadCrud(p,"content",{noHead:true})], ["Bloklar", p=>loadCrud(p,"content_blocks",{noHead:true})]]); return; }
+  if (S.route === "design") { await loadCrud(content, "design", { title:"🎨 Design", sub:"Mini App mavzulari (ranglar, shrift, uslub). Bir vaqtda faqat bitta 'published'. Rasmiy palitra: #B8F3C5 #DDFBE5 #A9E8F5 #D9F5FA #168C68 #10251F #F5FBF7." }); return; }
+  if (S.route === "miniapp") { tabbed(content, "📱 Mini App", "Mini App menyusi va sozlamalari.",
+    [["Menyu", p=>loadCrud(p,"miniapp",{noHead:true})], ["Sozlamalar", p=>loadCrud(p,"miniapp_settings",{noHead:true})]]); return; }
+  if (S.route === "permissions") { await loadPermissions(content); return; }
+  if (S.route === "reports") { await loadReports(content); return; }
 
   content.innerHTML = "";
   content.append(h("div",{class:"soon-box"}, "🛠️ Bu bo'lim hali qurilmagan."));
@@ -900,12 +964,17 @@ async function loadAdmins(content){
         roles.map(r => h("option", Object.assign({value:r}, r===a.role?{selected:"selected"}:{}), r)));
       roleSelect.onchange = async ()=>{
         const r = await authCall(`admins/${a.id}/role`, {method:"POST", body:{role: roleSelect.value}});
-        if (!r.ok) { alert(r.data.error === "forbidden" ? "Ruxsat yo'q (SUPER ADMIN'ni faqat SUPER ADMIN o'zgartira oladi)." : "Xatolik."); roleSelect.value = a.role; return; }
+        if (!r.ok) { alert({forbidden:"Ruxsat yo'q (SUPER ADMIN'ni faqat SUPER ADMIN o'zgartira oladi).", last_super_admin:"Oxirgi faol SUPER ADMIN'ning rolini o'zgartirib bo'lmaydi.", self_lockout:"O'zingizning rolingizni o'zgartira olmaysiz."}[r.data.error] || "Xatolik."); roleSelect.value = a.role; return; }
         a.role = roleSelect.value;
       };
-      const toggleBtn = h("button", {class:"btn-link", style:"color:"+(a.active?"var(--danger)":"var(--ok)"), onclick: async ()=>{
+      const activeSupers = listRes.data.admins.filter(x => x.role === "SUPER_ADMIN" && x.active).length;
+      const isSelf = a.username === S.admin.username;
+      const lastSuper = a.role === "SUPER_ADMIN" && a.active && activeSupers <= 1;
+      if (isSelf || lastSuper) { roleSelect.setAttribute("disabled","disabled"); roleSelect.title = isSelf ? "O'zingizning rolingizni o'zgartira olmaysiz" : "Oxirgi faol SUPER ADMIN"; }
+      const toggleBtn = (a.active && (isSelf || lastSuper)) ? h("span",{class:"muted", title: isSelf ? "O'zingizni o'chira olmaysiz" : "Oxirgi faol SUPER ADMIN'ni o'chirib bo'lmaydi"}, "🔒 himoyalangan") : h("button", {class:"btn-link", style:"color:"+(a.active?"var(--danger)":"var(--ok)"), onclick: async ()=>{
+        if (a.active && !confirm(a.username + " o'chirilsinmi (kira olmaydi)?")) return;
         const r = await authCall(`admins/${a.id}/status`, {method:"POST", body:{active: !a.active}});
-        if (!r.ok) { alert(r.data.error === "forbidden" ? "Ruxsat yo'q." : "Xatolik."); return; }
+        if (!r.ok) { alert({forbidden:"Ruxsat yo'q.", last_super_admin:"Oxirgi faol SUPER ADMIN'ni o'chirib bo'lmaydi.", self_lockout:"O'zingizni o'chira olmaysiz."}[r.data.error] || "Xatolik."); return; }
         a.active = !a.active; rows();
       }}, a.active ? "O'chirish" : "Yoqish");
       table.append(h("tr",{},
@@ -942,23 +1011,360 @@ async function loadAdmins(content){
 }
 
 async function loadAudit(content){
-  content.innerHTML = "";
-  const r = await apiCall("audit-logs?limit=50");
-  if (!r.ok) { content.append(h("div",{class:"err"}, r.data.error==="forbidden" ? "Audit log faqat SUPER ADMIN uchun." : "Xatolik.")); return; }
-  const table = h("table", {style:"width:100%;border-collapse:collapse;margin-top:14px;font-size:12.5px"});
-  table.append(h("tr",{}, ["Vaqt","Admin","Amal","Modul","Target","IP"].map(t=>h("th",{style:"text-align:left;padding:7px;border-bottom:1px solid var(--border);color:var(--muted);font-weight:500"},t))));
-  for (const l of r.data.logs) {
-    table.append(h("tr",{},
-      h("td",{style:"padding:7px;border-bottom:1px solid var(--border);color:var(--muted)"}, new Date(l.created_at).toLocaleString()),
-      h("td",{style:"padding:7px;border-bottom:1px solid var(--border)"}, l.admin_username),
-      h("td",{style:"padding:7px;border-bottom:1px solid var(--border)"}, l.action),
-      h("td",{style:"padding:7px;border-bottom:1px solid var(--border)"}, l.module),
-      h("td",{style:"padding:7px;border-bottom:1px solid var(--border);color:var(--muted)"}, l.target_id||"—"),
-      h("td",{style:"padding:7px;border-bottom:1px solid var(--border);color:var(--muted)"}, l.ip||"—")
-    ));
+  const st = { module:"", action:"", q:"", from:"", to:"", limit:50, offset:0 };
+  const body = h("div",{});
+  const modSel = selectEl([["","Modul: hammasi"], ...["users","products","categories","symptoms","product_symptom","orders","requests","support","locations","notifications","files","content","content_blocks","design","miniapp","miniapp_settings","languages","reports","permissions","settings","admins","bot"].map(m=>[m,m])], "");
+  const actSel = selectEl([["","Amal: hammasi"], ...["LOGIN","CREATE","UPDATE","ARCHIVE","DELETE","EXPORT","ROLE_VERIFY","ROLE_REVOKE","BLOCK","UNBLOCK","PERMISSION_GRANT","PERMISSION_REVOKE","NOTIFICATION_SEND"].map(m=>[m,m])], "");
+  const q = h("input",{class:"mx-search", placeholder:"Admin yoki target ID"});
+  const from = h("input",{type:"date"}), to = h("input",{type:"date"});
+  modSel.onchange = actSel.onchange = from.onchange = to.onchange = () => { Object.assign(st, {module:modSel.value, action:actSel.value, from:from.value, to:to.value, offset:0}); draw(); };
+  let tm; q.oninput = () => { clearTimeout(tm); tm = setTimeout(()=>{ st.q = q.value.trim(); st.offset = 0; draw(); }, 300); };
+  async function draw(){
+    const p = new URLSearchParams({limit:st.limit, offset:st.offset}); for (const k of ["module","action","q","from","to"]) if (st[k]) p.set(k, st[k]);
+    const r = await apiCall("audit-logs?" + p);
+    if (!r.ok) { body.replaceChildren(h("div",{class:"err"}, r.data.error==="forbidden" ? "Audit log faqat SUPER ADMIN uchun." : "Xatolik.")); return; }
+    const table = h("table", {class:"bc-table mx-table"}, h("tr",{}, ["Vaqt","Admin","Amal","Modul","Target","O'zgarish","IP"].map(t=>h("th",{},t))));
+    for (const l of r.data.logs) {
+      const diff = l.new_value ? h("button",{class:"bc-btn ghost sm", onclick:()=>bcModal(l.action + " · " + l.module, h("div",{class:"mx-grid2"},
+        h("div",{}, h("b",{}, "Oldin"), h("pre",{class:"mx-pre"}, JSON.stringify(l.old_value, null, 2) || "—")),
+        h("div",{}, h("b",{}, "Keyin"), h("pre",{class:"mx-pre"}, JSON.stringify(l.new_value, null, 2) || "—"))))}, "Ko'rish") : "—";
+      table.append(h("tr",{}, h("td",{class:"muted"}, fmtDate(l.created_at)), h("td",{}, l.admin_username), h("td",{}, l.action), h("td",{}, l.module),
+        h("td",{class:"muted"}, l.target_id||"—"), h("td",{}, diff), h("td",{class:"muted"}, l.ip||"—")));
+    }
+    const more = r.data.logs.length === st.limit;
+    body.replaceChildren(table, h("div",{class:"mx-pager"},
+      h("button",{class:"bc-btn ghost sm", disabled: st.offset ? null : "disabled", onclick:()=>{ st.offset = Math.max(0, st.offset - st.limit); draw(); }}, "‹ Yangiroq"),
+      h("button",{class:"bc-btn ghost sm", disabled: more ? null : "disabled", onclick:()=>{ st.offset += st.limit; draw(); }}, "Eskiroq ›")));
   }
-  content.append(h("h2",{}, "Audit Logs"), h("p",{class:"sub"}, "Faqat SUPER ADMIN ko'radi. So'nggi 50 ta yozuv."), table);
+  content.replaceChildren(h("h2",{}, "📜 Audit Logs"), h("p",{class:"sub"}, "Faqat SUPER ADMIN ko'radi. Har bir o'zgarish: kim, qachon, nima edi va nima bo'ldi."),
+    h("div",{class:"mx-toolbar"}, q, modSel, actSel, from, to), body);
+  draw();
 }
+
+// =====================================================================
+// WELL MED DIGITAL 2.0 — admin modules (Users, generic CRUD, Permissions,
+// Reports, Notifications). Every action is re-checked on the server
+// (RBAC + audit); what the UI hides is only convenience, never security.
+// =====================================================================
+async function api(path, body){
+  const headers = {"X-Admin-Session": S.token};
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const r = await fetch(API_BASE + "/" + path, { method: body !== undefined ? "POST" : "GET", headers,
+    body: body !== undefined ? JSON.stringify(body) : undefined });
+  let d = {}; try { d = await r.json(); } catch {}
+  if (r.status === 401) { S.token=""; S.admin=null; sessionStorage.removeItem("wmf_admin_token"); setTimeout(render, 800); }
+  return { ok: r.ok, status: r.status, data: d };
+}
+async function downloadCsv(path, fallbackName){
+  const r = await fetch(API_BASE + "/" + path, { headers: {"X-Admin-Session": S.token} });
+  if (!r.ok) { bcToast(r.status === 403 ? "Eksport uchun ruxsat yo'q." : "Eksport xatosi (" + r.status + ").", "err"); return; }
+  const name = (r.headers.get("content-disposition")||"").match(/filename="([^"]+)"/)?.[1] || fallbackName;
+  const url = URL.createObjectURL(await r.blob());
+  const a = h("a",{href:url, download:name}); document.body.append(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+  bcToast("CSV yuklab olindi: " + name, "ok");
+}
+const ERR_UZ = {
+  forbidden:"Bu amal uchun ruxsat yo'q.", migration_required:"Bazaga migratsiya qo'llanmagan (TEST'da qo'llash kerak).",
+  required:"Majburiy maydon to'ldirilmagan", invalid:"Qiymat noto'g'ri", invalid_format:"Format noto'g'ri", too_long:"Juda uzun",
+  https_required:"Faqat https:// manzil", invalid_json:"JSON noto'g'ri", duplicate:"Bunday yozuv allaqachon bor",
+  invalid_reference:"Bog'langan yozuv topilmadi", delete_not_allowed:"Bu bo'limda o'chirish mumkin emas",
+  create_not_allowed:"Bu bo'limda yangi yozuv qo'shilmaydi", nothing_to_update:"O'zgarish yo'q", not_found:"Topilmadi",
+  secrets_not_allowed:"Token/parol/kalitlarni bu yerda saqlash taqiqlangan", already_sent:"Allaqachon yuborilgan",
+  sending_disabled:"Yuborish o'chirilgan (NOTIFICATIONS_SEND_ENABLED). Egasining ruxsati kerak.", in_use:"Ishlatilmoqda — o'chirib bo'lmaydi",
+  confirmation_required:"Tasdiqlash so'zi noto'g'ri", invalid_id:"ID noto'g'ri", invalid_body:"So'rov noto'g'ri",
+  super_admin_has_all:"SUPER_ADMIN'da barcha ruxsatlar bor — o'zgartirilmaydi", last_super_admin:"Oxirgi faol SUPER ADMIN'ni o'chirib bo'lmaydi",
+};
+const errText = d => (ERR_UZ[d.error] || ("Xatolik: " + (d.error || "noma'lum"))) + (d.field ? " — " + d.field : "");
+const fmtDate = s => s ? new Date(s).toLocaleString() : "—";
+const cell = v => v === null || v === undefined || v === "" ? "—" : typeof v === "boolean" ? (v ? "✅" : "—") : typeof v === "object" ? JSON.stringify(v).slice(0, 60) : String(v).length > 70 ? String(v).slice(0, 70) + "…" : String(v);
+const LABELS = {doctor:"Shifokor", pharmacy:"Dorixona", medical_representative:"Med. vakil", patient:"Bemor",
+  pending:"Kutilmoqda", preparing:"Tayyorlanmoqda", ready:"Tayyor", completed:"Yakunlandi", cancelled:"Bekor",
+  new:"Yangi", reviewed:"Ko'rildi", closed:"Yopildi", in_progress:"Jarayonda", answered:"Javob berildi",
+  draft:"Qoralama", published:"Nashr", archived:"Arxiv", not_set:"Rol tanlanmagan", unknown:"Noma'lum"};
+const lbl = v => LABELS[v] || v;
+
+function pager(total, limit, offset, go){
+  const pages = Math.max(1, Math.ceil(total / limit)), page = Math.floor(offset / limit) + 1;
+  return h("div",{class:"mx-pager"},
+    h("span",{class:"muted"}, `Jami: ${total} · ${page}/${pages} sahifa`),
+    h("button",{class:"bc-btn ghost sm", disabled: page<=1 ? "disabled" : null, onclick:()=>go(Math.max(0, offset-limit))}, "‹ Oldingi"),
+    h("button",{class:"bc-btn ghost sm", disabled: page>=pages ? "disabled" : null, onclick:()=>go(offset+limit)}, "Keyingi ›"));
+}
+function selectEl(options, value, attrs={}){
+  return h("select", attrs, options.map(([v,t]) => h("option", Object.assign({value:v}, String(v)===String(value??"")?{selected:"selected"}:{}), t)));
+}
+
+// ------------------------------------------------------------------ Users (+ role presets)
+async function loadUsers(content, presetRole, title){
+  const st = { q:"", role: presetRole||"", status:"all", sort:"created", limit:25, offset:0 };
+  const body = h("div",{});
+  const qIn = h("input",{class:"mx-search", placeholder:"Qidirish: ism, @username, telefon yoki Telegram ID"});
+  let timer; qIn.oninput = () => { clearTimeout(timer); timer = setTimeout(()=>{ st.q = qIn.value.trim(); st.offset = 0; draw(); }, 300); };
+  const roleSel = selectEl([["","Barcha rollar"],["patient","Bemor"],["doctor","Shifokor"],["pharmacy","Dorixona"],["medical_representative","Med. vakil"]], st.role);
+  roleSel.onchange = () => { st.role = roleSel.value; st.offset = 0; draw(); };
+  const statSel = selectEl([["all","Hammasi"],["pending","Tasdiq kutmoqda"],["verified","Tasdiqlangan"],["blocked","Bloklangan"]], "all");
+  statSel.onchange = () => { st.status = statSel.value; st.offset = 0; draw(); };
+  const sortSel = selectEl([["created","Yangi ro'yxatdan o'tganlar"],["seen","Oxirgi faollik"],["name","Ism (A-Z)"]], "created");
+  sortSel.onchange = () => { st.sort = sortSel.value; draw(); };
+  const qs = () => new URLSearchParams({ q:st.q, role:st.role, status:st.status, sort:st.sort, limit:st.limit, offset:st.offset }).toString();
+  const exportBtn = h("button",{class:"bc-btn ghost sm", onclick:()=>downloadCsv("app-users/export?" + qs(), "users.csv")}, "⬇ CSV");
+  async function draw(){
+    body.replaceChildren(h("div",{class:"bc-loading"}, h("div",{class:"bc-spin"}), "Yuklanmoqda..."));
+    const r = await api("app-users?" + qs());
+    if (!r.ok) { body.replaceChildren(h("div",{class:"err"}, errText(r.data))); return; }
+    const t = h("table",{class:"bc-table mx-table"}, h("tr",{}, ["Foydalanuvchi","Telegram ID","Rol","Tasdiq","Holat","Ro'yxatdan","Faollik",""].map(x=>h("th",{},x))));
+    for (const u of r.data.users) {
+      const name = [u.first_name, u.last_name].filter(Boolean).join(" ") || "—";
+      t.append(h("tr",{},
+        h("td",{}, h("b",{}, name), u.username ? h("div",{class:"muted"}, "@"+u.username) : null),
+        h("td",{class:"muted"}, String(u.telegram_id)),
+        h("td",{}, u.role ? lbl(u.role) : "—"),
+        h("td",{}, u.role === "patient" || !u.role ? h("span",{class:"muted"},"talab qilinmaydi") : u.verified_role ? h("span",{class:"mx-pill ok"},"✅ "+lbl(u.verified_role)) : h("span",{class:"mx-pill warn"},"⏳ kutmoqda")),
+        h("td",{}, u.blocked ? h("span",{class:"mx-pill bad"},"⛔ blok") : h("span",{class:"mx-pill ok"},"faol")),
+        h("td",{class:"muted"}, fmtDate(u.created_at)),
+        h("td",{class:"muted"}, fmtDate(u.last_seen_at)),
+        h("td",{}, h("button",{class:"bc-btn ghost sm", onclick:()=>userCard(u, draw)}, "Boshqarish"))));
+    }
+    body.replaceChildren(r.data.users.length ? t : h("div",{class:"soon-box"}, "Hech narsa topilmadi."), pager(r.data.total, r.data.limit, r.data.offset, o=>{ st.offset=o; draw(); }));
+  }
+  content.replaceChildren(
+    h("h2",{}, title || "👥 Users"),
+    h("p",{class:"sub"}, "Mini App foydalanuvchilari (bazadan jonli). Kasbiy rol — foydalanuvchi o'zi tanlaydi; admin tekshirib tasdiqlaydi. Tibbiy ma'lumot bu ro'yxatda ko'rsatilmaydi."),
+    h("div",{class:"mx-toolbar"}, qIn, presetRole ? null : roleSel, statSel, sortSel, exportBtn),
+    body);
+  draw();
+}
+function userCard(u, refresh){
+  const name = [u.first_name, u.last_name].filter(Boolean).join(" ") || "—";
+  const roleSel = selectEl([["","— tasdiqni bekor qilish —"],["doctor","Shifokor"],["pharmacy","Dorixona"],["medical_representative","Med. vakil"],["patient","Bemor"]], u.verified_role || u.role || "");
+  const note = h("input",{placeholder:"Izoh (masalan: diplom ko'rildi)", maxlength:"300"});
+  const reason = h("input",{placeholder:"Bloklash sababi", maxlength:"300"});
+  const msg = h("div",{class:"err"});
+  let closeCard = () => {};
+  closeCard = bcModal("👤 " + name, h("div",{},
+    h("table",{class:"bc-table"},
+      [["Telegram ID", u.telegram_id], ["Username", u.username ? "@"+u.username : "—"], ["Telefon", u.phone || "—"], ["Til", u.language || "—"],
+       ["O'zi tanlagan rol", u.role ? lbl(u.role) : "—"], ["Tasdiqlangan rol", u.verified_role ? lbl(u.verified_role) : "—"],
+       ["Holat", u.blocked ? "⛔ Bloklangan" + (u.blocked_reason ? " — " + u.blocked_reason : "") : "Faol"],
+       ["Ro'yxatdan o'tgan", fmtDate(u.created_at)], ["Oxirgi faollik", fmtDate(u.last_seen_at)]].map(([k,v]) => h("tr",{}, h("th",{},k), h("td",{}, String(v))))),
+    h("label",{}, "Rolni tasdiqlash"), roleSel, note,
+    h("div",{class:"mx-row"}, h("button",{class:"bc-btn primary sm", onclick: async ()=>{
+      const r = await api(`app-users/${u.id}/verify`, { verified_role: roleSel.value || null, note: note.value });
+      if (!r.ok) { msg.textContent = errText(r.data); return; }
+      Object.assign(u, r.data.user); bcToast(roleSel.value ? "Rol tasdiqlandi." : "Tasdiq bekor qilindi.", "ok"); refresh();
+    }}, "Saqlash")),
+    h("label",{}, u.blocked ? "Blokdan chiqarish" : "Bloklash (Mini App/API'ga kirish yopiladi, ma'lumot o'chmaydi)"),
+    u.blocked ? null : reason,
+    h("div",{class:"mx-row"}, h("button",{class:"bc-btn " + (u.blocked ? "primary" : "ghost mx-danger") + " sm", onclick: async ()=>{
+      if (!u.blocked && !confirm(name + " bloklansinmi?")) return;
+      const r = await api(`app-users/${u.id}/block`, { blocked: !u.blocked, reason: reason.value });
+      if (!r.ok) { msg.textContent = errText(r.data); return; }
+      Object.assign(u, r.data.user); bcToast(u.blocked ? "Bloklandi." : "Blokdan chiqarildi.", "ok"); refresh();
+      closeCard();
+    }}, u.blocked ? "Blokdan chiqarish" : "⛔ Bloklash")),
+    msg));
+}
+
+// ------------------------------------------------------------------ generic module page
+let META = null;
+async function meta(){ if (!META) { const r = await api("m-meta"); if (!r.ok) throw r.data; META = r.data; } return META; }
+const REF_MODULE = { product_id:"products", symptom_id:"symptoms", page_id:"content" };
+
+async function loadCrud(content, key, opts={}){
+  let M;
+  try { M = await meta(); } catch(d) { content.replaceChildren(h("div",{class:"err"}, errText(d||{}))); return; }
+  const def = M.fields[key], can = M.modules[key] || {view:false, edit:false};
+  if (!can.view) { content.replaceChildren(h("div",{class:"err"}, "Sizda bu bo'limga ruxsat yo'q.")); return; }
+  const st = { q:"", filters:{}, from:"", to:"", sort:"", dir:"", limit:25, offset:0 };
+  const listCols = Object.entries(def.fields).filter(([,f]) => f.list).map(([n]) => n);
+  const extraCols = (def.extra||[]).filter(c => !["updated_at","current_version"].includes(c) || key === "content_blocks").slice(0, 3);
+  const body = h("div",{});
+  const bar = h("div",{class:"mx-toolbar"});
+  if (def.search) { const q = h("input",{class:"mx-search", placeholder:"Qidirish..."}); let tm; q.oninput = ()=>{ clearTimeout(tm); tm=setTimeout(()=>{ st.q=q.value.trim(); st.offset=0; draw(); },300); }; bar.append(q); }
+  const refOpts = {};
+  for (const f of def.filters) {
+    const fd = def.fields[f];
+    if (fd?.type === "bool") { const s = selectEl([["", fd.label + ": hammasi"],["true","Ha"],["false","Yo'q"]], ""); s.onchange=()=>{ st.filters[f]=s.value; st.offset=0; draw(); }; bar.append(s); }
+    else if (fd?.values) { const s = selectEl([["", fd.label + ": hammasi"], ...fd.values.map(v=>[v,lbl(v)])], ""); s.onchange=()=>{ st.filters[f]=s.value; st.offset=0; draw(); }; bar.append(s); }
+    else if (REF_MODULE[f]) {
+      const r = await api(`m/${REF_MODULE[f]}?limit=100`);
+      refOpts[f] = (r.data.rows||[]).map(x => [x.id, x.name || x.name_uz || x.slug || x.id]);
+      const s = selectEl([["", (fd?.label||f) + ": hammasi"], ...refOpts[f]], ""); s.onchange=()=>{ st.filters[f]=s.value; st.offset=0; draw(); }; bar.append(s);
+    }
+  }
+  if (["orders","requests","support","notifications","files","products"].includes(key)) {
+    const from = h("input",{type:"date", title:"dan"}), to = h("input",{type:"date", title:"gacha"});
+    from.onchange = to.onchange = () => { st.from = from.value; st.to = to.value; st.offset = 0; draw(); };
+    bar.append(from, to);
+  }
+  if (def.sort.length > 1) { const s = selectEl(def.sort.map(c=>[c, "Saralash: " + (def.fields[c]?.label || {created_at:"yaratilgan", updated_at:"yangilangan"}[c] || c)]), ""); s.onchange=()=>{ st.sort=s.value; draw(); }; bar.append(s); }
+  const qs = () => { const p = new URLSearchParams({ q:st.q, limit:st.limit, offset:st.offset }); for (const [k,v] of Object.entries(st.filters)) if (v) p.set("f."+k, v);
+    if (st.from) p.set("from", st.from); if (st.to) p.set("to", st.to); if (st.sort) p.set("sort", st.sort); return p.toString(); };
+  bar.append(h("button",{class:"bc-btn ghost sm", onclick:()=>downloadCsv(`m/${key}/export?` + qs(), key + ".csv")}, "⬇ CSV"));
+  if (can.edit && def.create) bar.append(h("button",{class:"bc-btn primary sm", onclick:()=>editRow(null)}, "+ Qo'shish"));
+
+  async function editRow(row){
+    if (row && def.fields && Object.values(def.fields).some(f=>f.type==="uuid") && !Object.keys(refOpts).length) {}
+    const inputs = {};
+    const form = h("div",{class:"mx-form"});
+    for (const [n, f] of Object.entries(def.fields)) {
+      if (row && f.createOnly) { form.append(h("label",{}, f.label), h("div",{class:"muted"}, cell(row[n+"__label"] ?? row[n]))); continue; }
+      let el; const v = row ? row[n] : (f.type === "bool" ? true : "");
+      if (f.type === "bool") el = h("input", Object.assign({type:"checkbox", class:"mx-check"}, v ? {checked:"checked"} : {}));
+      else if (f.values) el = selectEl([["", f.required ? "— tanlang —" : "— yo'q —"], ...f.values.map(x=>[x,lbl(x)])], v);
+      else if (f.type === "uuid") {
+        if (!refOpts[n] && REF_MODULE[n]) { const r = await api(`m/${REF_MODULE[n]}?limit=100`); refOpts[n] = (r.data.rows||[]).map(x => [x.id, x.name || x.name_uz || x.slug || x.id]); }
+        el = selectEl([["","— tanlang —"], ...(refOpts[n]||[])], v);
+      }
+      else if (f.type === "longtext" || f.type === "json") el = h("textarea",{rows: f.type==="json" ? "4" : "3", maxlength: String(f.max||8000)}, f.type==="json" && v && typeof v === "object" ? JSON.stringify(v, null, 2) : (v ?? ""));
+      else el = h("input",{type: f.type==="int" ? "number" : f.type==="url" ? "url" : "text", value: v ?? "", maxlength: String(f.max||200)});
+      if (!can.edit) el.setAttribute("disabled","disabled");
+      inputs[n] = [el, f];
+      form.append(h("label",{}, f.label + (f.required ? " *" : "")), el);
+    }
+    if (row) for (const c of def.extra||[]) form.append(h("label",{}, c), h("div",{class:"muted"}, c.endsWith("_at") ? fmtDate(row[c]) : cell(row[c+"__label"] ?? row[c])));
+    if (key === "requests") form.prepend(h("div",{class:"note-box", style:"margin:0 0 8px"}, "Javob umumiy ma'lumot bo'lsin: tashxis qo'yilmaydi, dori/doza tayinlanmaydi. Kerak bo'lsa — shifokorga murojaat qilishni tavsiya qiling."));
+    const msg = h("div",{class:"err"});
+    form.append(msg);
+    bcModal((row ? "✏️ " : "➕ ") + def.title, form, close => can.edit ? [
+      h("button",{class:"bc-btn ghost", onclick:close}, "Bekor"),
+      h("button",{class:"bc-btn primary", onclick: async ()=>{
+        const payload = {};
+        for (const [n,[el,f]] of Object.entries(inputs)) {
+          let v = f.type === "bool" ? el.checked : el.value;
+          if (f.type === "int" && v !== "") v = Number(v);
+          if (row && JSON.stringify(v) === JSON.stringify(f.type==="json" && row[n] && typeof row[n]==="object" ? JSON.stringify(row[n], null, 2) : row[n] ?? (f.type==="bool"?false:""))) continue;
+          payload[n] = v;
+        }
+        const r = await api(row ? `m/${key}/${encodeURIComponent(row.__id)}` : `m/${key}`, payload);
+        if (!r.ok) { msg.textContent = errText(r.data); return; }
+        bcToast("Saqlandi.", "ok"); close(); draw();
+      }}, "Saqlash")] : [h("button",{class:"bc-btn primary", onclick:close}, "Yopish")]);
+  }
+
+  async function draw(){
+    body.replaceChildren(h("div",{class:"bc-loading"}, h("div",{class:"bc-spin"}), "Yuklanmoqda..."));
+    const r = await api(`m/${key}?` + qs());
+    if (!r.ok) { body.replaceChildren(h("div",{class:"err"}, errText(r.data))); return; }
+    const cols = [...listCols, ...extraCols];
+    const t = h("table",{class:"bc-table mx-table"}, h("tr",{}, cols.map(c => h("th",{}, def.fields[c]?.label || {user_id:"Foydalanuvchi", created_at:"Sana", sent_at:"Yuborilgan", recipient_count:"Qabul qiluvchi", custom_symptom:"Murojaat", message:"Xabar", type:"Turi", mime_type:"Turi", size_bytes:"Hajm", storage_path:"Yo'l", published_at:"Nashr"}[c] || c)), h("th",{},"")));
+    for (const row of r.data.rows) {
+      const acts = [h("button",{class:"bc-btn ghost sm", onclick:()=>editRow(row)}, can.edit ? "Tahrirlash" : "Ko'rish")];
+      if (key === "notifications") acts.push(h("button",{class:"bc-btn ghost sm", onclick:()=>campaignActions(row, draw)}, "📣 Yuborish"));
+      if (can.edit && def.remove !== "none" && !(key === "notifications" && row.sent_at)) acts.push(h("button",{class:"bc-btn ghost sm mx-danger", onclick: async ()=>{
+        if (!confirm(def.remove === "soft" ? "Arxivlansinmi? (yozuv o'chmaydi, faqat yashiriladi/o'chiriladi)" : "Butunlay o'chirilsinmi? (audit logda saqlanadi)")) return;
+        const d = await api(`m/${key}/${encodeURIComponent(row.__id)}/delete`, {});
+        if (!d.ok) { bcToast(errText(d.data), "err"); return; }
+        bcToast(d.data.mode === "soft" ? "Arxivlandi." : "O'chirildi.", "ok"); draw();
+      }}, def.remove === "soft" ? "Arxiv" : "O'chirish"));
+      t.append(h("tr",{}, cols.map(c => h("td",{class: def.fields[c] ? "" : "muted"},
+        c.endsWith("_at") ? fmtDate(row[c]) : row[c+"__label"] ? row[c+"__label"] : def.fields[c]?.values ? lbl(row[c]) || "—" : cell(row[c]))),
+        h("td",{class:"mx-acts"}, acts)));
+    }
+    body.replaceChildren(r.data.rows.length ? t : h("div",{class:"soon-box"}, "Hozircha yozuv yo'q."), pager(r.data.total, r.data.limit, r.data.offset, o=>{ st.offset=o; draw(); }));
+  }
+  content.replaceChildren(...(opts.noHead ? [] : [h("h2",{}, opts.title || def.title), h("p",{class:"sub"}, opts.sub || "")]), bar, body);
+  draw();
+}
+
+function tabbed(content, title, sub, tabs){
+  let cur = 0;
+  const pane = h("div",{});
+  const bar = h("div",{class:"bc-tabs mx-tabs"});
+  function drawTabs(){ bar.replaceChildren(...tabs.map(([t],i)=>h("button",{class:"bc-tab"+(i===cur?" active":""), onclick:()=>{ cur=i; drawTabs(); tabs[i][1](pane); }}, t))); }
+  content.replaceChildren(h("h2",{}, title), h("p",{class:"sub"}, sub), bar, pane);
+  drawTabs(); tabs[0][1](pane);
+}
+
+// ------------------------------------------------------------------ Notifications send dialog
+async function campaignActions(row, refresh){
+  const p = await api(`notifications/${row.id}/preview`);
+  if (!p.ok) { bcToast(errText(p.data), "err"); return; }
+  const conf = h("input",{placeholder:"Tasdiqlash uchun sarlavhani aynan yozing: " + row.title});
+  const msg = h("div",{class:"err"});
+  bcModal("📣 " + row.title, h("div",{},
+    h("p",{}, `Auditoriya: ${row.target_role ? lbl(row.target_role) : "barcha foydalanuvchilar"} — `, h("b",{}, String(p.data.recipients)), " kishi (bloklanganlar hisobga olinmaydi)."),
+    row.sent_at ? h("div",{class:"ok-msg"}, "Yuborilgan: " + fmtDate(row.sent_at)) : h("div",{class:"note-box", style:"margin-top:8px"},
+      "Xavfsizlik: yuborish serverda 3 qulf bilan yopiq — NOTIFICATIONS_SEND_ENABLED=true (egasining ruxsati), faqat SUPER ADMIN va sarlavhani qo'lda yozib tasdiqlash. Xabar Mini App ichidagi bildirishnoma sifatida yoziladi; Telegram guruhlariga hech narsa ketmaydi."),
+    row.sent_at ? null : conf, msg),
+    close => row.sent_at ? [h("button",{class:"bc-btn primary", onclick:close}, "Yopish")] : [
+      h("button",{class:"bc-btn ghost", onclick:close}, "Bekor"),
+      h("button",{class:"bc-btn primary", onclick: async ()=>{
+        const r = await api(`notifications/${row.id}/send`, { confirm: conf.value });
+        if (!r.ok) { msg.textContent = errText(r.data); return; }
+        bcToast(`Yuborildi: ${r.data.recipients} ta.`, "ok"); close(); refresh();
+      }}, "Yuborish")]);
+}
+
+// ------------------------------------------------------------------ Permissions matrix
+async function loadPermissions(content){
+  content.replaceChildren(h("div",{class:"bc-loading"}, h("div",{class:"bc-spin"}), "Yuklanmoqda..."));
+  const r = await api("permissions");
+  if (!r.ok) { content.replaceChildren(h("div",{class:"err"}, r.status===403 ? "Bu bo'lim faqat SUPER ADMIN uchun." : errText(r.data))); return; }
+  const { roles, permissions, grants } = r.data;
+  const has = new Set(grants.map(g => g.role_id + ":" + g.permission_id));
+  const t = h("table",{class:"bc-table mx-table mx-matrix"}, h("tr",{}, h("th",{}, "Ruxsat"), roles.map(ro => h("th",{}, ro.name))));
+  for (const p of permissions) {
+    t.append(h("tr",{}, h("td",{}, h("b",{}, p.key), p.description ? h("div",{class:"muted"}, p.description) : null),
+      roles.map(ro => {
+        if (ro.name === "SUPER_ADMIN") return h("td",{class:"muted", title:"SUPER_ADMIN hamma narsaga ruxsatli"}, "✔");
+        const cb = h("input", Object.assign({type:"checkbox", class:"mx-check"}, has.has(ro.id+":"+p.id) ? {checked:"checked"} : {}));
+        cb.onchange = async () => {
+          const res = await api("permissions/grant", { role_id: ro.id, permission_id: p.id, granted: cb.checked });
+          if (!res.ok) { cb.checked = !cb.checked; bcToast(errText(res.data), "err"); return; }
+          bcToast(`${ro.name}: ${p.key} ${cb.checked ? "berildi" : "olib tashlandi"}.`, "ok");
+        };
+        return h("td",{}, cb);
+      })));
+  }
+  content.replaceChildren(h("h2",{}, "🔐 Permissions"),
+    h("p",{class:"sub"}, "Rollar va ruxsatlar matritsasi. Har bir o'zgarish darhol serverda kuchga kiradi va audit logga yoziladi. SUPER_ADMIN'ni o'zgartirib bo'lmaydi (egani bloklab qo'ymaslik uchun)."), t);
+}
+
+// ------------------------------------------------------------------ Reports
+async function loadReports(content){
+  const today = new Date().toISOString().slice(0,10), monthAgo = new Date(Date.now()-29*864e5).toISOString().slice(0,10);
+  const from = h("input",{type:"date", value:monthAgo}), to = h("input",{type:"date", value:today});
+  const body = h("div",{});
+  const qs = () => `from=${from.value}&to=${to.value}`;
+  async function draw(){
+    body.replaceChildren(h("div",{class:"bc-loading"}, h("div",{class:"bc-spin"}), "Hisoblanmoqda..."));
+    const r = await api("reports/summary?" + qs());
+    if (!r.ok) { body.replaceChildren(h("div",{class:"err"}, errText(r.data))); return; }
+    const d = r.data, max = Math.max(1, ...d.users_by_day.map(x=>x.count));
+    const W = 760, H = 160, bw = W / d.users_by_day.length;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio","none"); svg.setAttribute("class","mx-chart"); svg.setAttribute("role","img"); svg.setAttribute("aria-label","Kunlik yangi foydalanuvchilar");
+    d.users_by_day.forEach((x,i) => {
+      const bh = Math.round((x.count/max)*(H-10)), rect = document.createElementNS(svg.namespaceURI,"rect");
+      Object.entries({x: i*bw+1, y: H-bh, width: Math.max(1,bw-2), height: bh, rx: 2, fill:"var(--accent)"}).forEach(([k,v])=>rect.setAttribute(k,v));
+      const tt = document.createElementNS(svg.namespaceURI,"title"); tt.textContent = `${x.day}: ${x.count}`; rect.append(tt); svg.append(rect);
+    });
+    const block = (title, obj, kind) => h("div",{class:"stat-card"}, h("div",{class:"mx-row", style:"justify-content:space-between"}, h("b",{}, title),
+        h("button",{class:"bc-btn ghost sm", onclick:()=>downloadCsv(`reports/export?kind=${kind}&` + qs(), kind+".csv")}, "⬇ CSV")),
+      Object.keys(obj).length ? h("table",{class:"bc-table"}, Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(([k,v]) => h("tr",{}, h("td",{}, lbl(k)), h("td",{style:"text-align:right"}, h("b",{}, String(v)))))) : h("div",{class:"muted"}, "Ma'lumot yo'q"));
+    body.replaceChildren(
+      h("div",{class:"stat-grid"},
+        h("div",{class:"stat-card"}, h("div",{class:"num"}, String(d.new_users)), h("div",{class:"label"}, "Yangi foydalanuvchilar")),
+        h("div",{class:"stat-card"}, h("div",{class:"num"}, String(Object.values(d.orders_by_status).reduce((a,b)=>a+b,0))), h("div",{class:"label"}, "Buyurtmalar")),
+        h("div",{class:"stat-card"}, h("div",{class:"num"}, String(Object.values(d.requests_by_status).reduce((a,b)=>a+b,0))), h("div",{class:"label"}, "Bemor murojaatlari")),
+        h("div",{class:"stat-card"}, h("div",{class:"num"}, String(Object.values(d.support_by_status).reduce((a,b)=>a+b,0))), h("div",{class:"label"}, "Support so'rovlari"))),
+      h("div",{class:"stat-card", style:"margin-top:14px"}, h("div",{class:"mx-row", style:"justify-content:space-between"}, h("b",{}, "Kunlik yangi foydalanuvchilar"),
+        h("button",{class:"bc-btn ghost sm", onclick:()=>downloadCsv("reports/export?kind=users_by_day&" + qs(), "users_by_day.csv")}, "⬇ CSV")), svg,
+        h("div",{class:"mx-row muted", style:"justify-content:space-between;font-size:11.5px"}, h("span",{}, d.users_by_day[0]?.day || ""), h("span",{}, "eng ko'p: " + max + " / kun"), h("span",{}, d.users_by_day.at(-1)?.day || ""))),
+      h("div",{class:"mx-grid2"},
+        block("Rollar bo'yicha", d.users_by_role, "users_by_role"), block("Buyurtmalar holati", d.orders_by_status, "orders_by_status"),
+        block("Murojaatlar holati", d.requests_by_status, "requests_by_status"), block("Support holati", d.support_by_status, "support_by_status"),
+        block("Eng ko'p tanlangan simptomlar", Object.fromEntries(d.top_symptoms.map(s=>[s.name, s.count])), "top_symptoms")),
+      ...(d.truncated ? [h("div",{class:"note-box"}, "Davr juda katta — birinchi 20 000 yozuv hisoblandi. Davrni qisqartiring.")] : []));
+  }
+  from.onchange = to.onchange = draw;
+  content.replaceChildren(h("h2",{}, "📊 Reports"), h("p",{class:"sub"}, "Faqat umumiy sonlar — ism, telefon yoki shikoyat matni chiqmaydi. Har bir eksport audit logga yoziladi."),
+    h("div",{class:"mx-toolbar"}, h("span",{class:"muted"}, "Davr:"), from, to), body);
+  draw();
+}
+
 
 // Resume an existing session on load, if the token is still valid.
 (async function init(){
